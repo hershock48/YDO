@@ -259,6 +259,7 @@ ${campus.map((c, i) => `
 <section class="sec paper"><div class="wrap narrow">
   <p class="k">Why they sit together</p><h2>One campus on purpose</h2>
   <p class="lead">A healthy child learns better. A mother who can read and earn is better able to keep her child in school. That is why the classrooms, the medical center and the training centre share one piece of ground.</p>
+  <p>${esc(site.lodge)} <a href="/partner#help">Plan a visit</a>.</p>
   <p><a class="btn" href="/partner">What the campus needs next</a></p>
 </div></section>
 ${onward("programs", "news")}
@@ -336,7 +337,7 @@ ${pageHero("Before the 2027 school year", "Partner with us", "Hope Bridge is gro
     <article class="first"><h3>Give from the United States</h3><p>${esc(ban.name)} is ${esc(ban.status)}. Gifts made there support the work at Hope Bridge.</p><p><a class="btn" href="${ban.give}" rel="noopener">Give through ${esc(ban.short)}</a></p></article>
     <article><h3>Sponsor a child</h3><p>Sponsorship covers a child's schooling and medical care. You and the child write to each other.</p><p><a class="btn ghost" href="/programs#sponsorship">How sponsorship works</a></p></article>
     <article><h3>Take on a project</h3><p>A church, a club or a foundation can take on the well, a classroom block or the teachers' houses. Write to us and we will talk it through.</p><p><a class="btn ghost" href="${mail("Taking on a project at Hope Bridge")}">Email us about a project</a></p></article>
-    <article><h3>Visit</h3><p>Visitors are welcome at Hope Bridge. Write ahead so that we can meet you.</p><p><a class="btn ghost" href="${mail("Visiting Hope Bridge")}">Email us about a visit</a></p></article>
+    <article><h3>Visit</h3><p>Visitors are welcome at Hope Bridge. ${esc(site.lodge)} Write ahead so that we can meet you.</p><p><a class="btn ghost" href="${mail("Visiting Hope Bridge")}">Email us about a visit</a></p></article>
   </div>
 </div></section>
 

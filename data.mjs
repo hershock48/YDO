@@ -26,6 +26,8 @@ export const site = {
   emails: ["info@theyouth.world", "scholarship.uganda@gmail.com"], // OLD; second one also on FB
   office: { line1: "Moroto Road", line2: "P.O. Box 362856", city: "Gulu", country: "Uganda" }, // FB
   campus: { village: "Yito Duny Village", district: "Omoro District", region: "Northern Uganda" }, // FB, 2026-12-01
+  // BAN /founder: "an international lodge for visiting sponsors and university cohorts". Kevin had it added 2026-12-23.
+  lodge: "The campus has a lodge for visitors, where sponsors and university groups stay.",
   facebook: "https://www.facebook.com/youthdevelopmentorganizationuganda/",
   founder: { name: "Simon Peter Wilobo", role: "Founder and Head" },
   motto: "Learning in Christ, Living with Purpose.", // Hope Bridge School, NL and FB
@@ -111,9 +113,10 @@ export const campus = [
     id: "vocational", name: "Hope Bridge Vocational Training Centre", kind: "Skills for work",
     photo: "sewing", alt: "Women at sewing machines in the tailoring classroom, its yellow walls painted with murals",
     short: "Tailoring and construction training, so that adults can earn a living from a trade.",
-    facts: ["Tailoring", "Construction", "68 adults trained in 2025", "Home of the adult literacy class"],
+    facts: ["Tailoring", "Construction", "60 women in training", "68 adults trained in 2025", "Home of the adult literacy class"],
     body: [
       "The Vocational Training Centre has taught tailoring and construction. The tailoring classroom has its own sewing machines.", // Kevin, 2026-12-23
+      "Sixty women are learning a trade here.", // BAN /founder; Kevin had it added 2026-12-23
       "We hope to add more trades in the future.", // Kevin, 2026-12-23
       "In 2025, 68 adults completed vocational and construction training.", // BAN /founder
       "The same building hosts the adult literacy class.", // FB 2026-12-04
@@ -259,7 +262,7 @@ export const confirm = [
   { id: "inbox", q: "Which email address should the site send people to?", why: "It lists info@theyouth.world and scholarship.uganda@gmail.com. Tell us which one you read every day." },
   { id: "whatsapp", q: "Is +256 777 325490 on WhatsApp?", why: "If it is, the site can carry a WhatsApp button, which is how most visitors in Uganda will want to reach you." },
   { id: "logo", q: "Can you send the original logo files for YDO and Hope Bridge School?", why: "The ones on the site were lifted from the newsletter and are small." },
-  { id: "figures", q: "Are these figures right: six acres, 30 staff and volunteers, more than 700 patients in 2025, and 68 adults trained in 2025?", why: "They come from Be A Number's website, not from you. They are on the Hope Bridge page and the About page. Correct any that are off." },
+  { id: "figures", q: "Are these figures right: six acres, 30 staff and volunteers, more than 700 patients in 2025, 68 adults trained in 2025, and 60 women in vocational training?", why: "They come from Be A Number's website, not from you. They are on the Hope Bridge page and the About page. Correct any that are off." },
   { id: "worcester", q: "Should the University of Worcester be listed as a partner?", why: "Be A Number's site names it. The new site does not, because none of your own posts mention it." },
   { id: "photos", q: "Can you send more photographs?", why: "We need the inside of the medical center, the teachers, and the vocational students with their work. Photographs taken with the phone held sideways work best." },
 ];

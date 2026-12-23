@@ -206,8 +206,8 @@ set `MSYS_NO_PATHCONV=1` or the home route becomes `C:/Program Files/Git/`.
   than 700 patients in 2025 and 68 adults trained in 2025 come from beanumber.org/founder,
   not from YDO. The Hope Bridge page says so under the figures, `data.mjs` tags each one
   `BAN`, and `/before-launch` asks Simon to confirm them. Kevin confirmed on
-  2026-12-23 that 380 is the school's capacity, so that is on the site too. Two other claims
-  on that page (60 women in training, a visitors' lodge) are left off until Simon confirms them.
+  2026-12-23 that 380 is the school's capacity, so that is on the site too. He had the other two
+  claims on that page added the same day: 60 women in training and the visitors' lodge.
 - **Trades.** Kevin, 2026-12-23: the Vocational Training Centre has offered tailoring and
   construction, and hopes to add more.
 - **The Christmas fund has an end date.** `ban.christmas.until` in `data.mjs` is

@@ -183,7 +183,20 @@ set `MSYS_NO_PATHCONV=1` or the home route becomes `C:/Program Files/Git/`.
   few words that matter most. The fallback is Georgia drawn at 89.4% so lines do not rewrap
   when the font arrives.
 - **Photographs lead every page.** The campus is four picture tiles, inside pages open on a
-  photograph, and the front page has a row of eight that scrolls sideways.
+  photograph, and the front page shows eight more. On a phone they sit in a row that
+  slides sideways, numbered 1/8 to 8/8. On a desk they are a grid, because a mouse has no
+  easy way to scroll sideways. Both are in the HTML and CSS shows one, so
+  `tools/check.mjs` only tests the pictures that are on screen.
+- **The main action is always in reach.** On a phone the name in the header shortens to
+  YDO so a Partner button fits beside the menu. The menu opens the full width of the
+  screen. On Hope Bridge the links to the four parts of the campus stay under the header
+  on a desk and slide sideways on a phone.
+- **Every inside page ends with two places to go next**, above the contact band.
+- **Pages open fast and change smoothly.** A speculation rule lets the browser fetch a page
+  when a pointer rests on its link, and a view transition cross-fades between pages. Both
+  are plain HTML and CSS. A browser that knows neither ignores them.
+- **Buttons that leave the site carry an arrow**, so nobody is surprised to land on
+  beanumber.org or Facebook.
 - **Hope Bridge first.** The old site led with a list of programs. Everything YDO has
   reported in 2026 happened on the campus, so the campus leads and the programs follow.
 - **Giving goes through Be A Number.** YDO has no way to take a gift online. People in the
@@ -191,15 +204,15 @@ set `MSYS_NO_PATHCONV=1` or the home route becomes `C:/Program Files/Git/`.
 - **Dates on the numbers.** Each figure on the home page carries its date, because
   enrollment moves every term.
 
-## Checked on 2026-12-22
+## Checked on 2026-12-23
 
 Run against the local server with the Glaze harnesses from the `glazedweb` checkout.
 
 - `audit.mjs`, 8 routes at 390 and 1440: 0 accessibility violations, no overflow, no console
   errors, no 4xx.
 - `width-check.mjs`, 8 routes at 320 and 768: 0 violations, no overflow.
-- `perf-check.mjs`, slow-phone profile: slowest Largest Contentful Paint 1936ms
-  (`/programs`), largest layout shift 0.0528 (`/`), 0KB of JavaScript on every route.
+- `perf-check.mjs`, slow-phone profile: slowest Largest Contentful Paint 1972ms
+  (`/programs`), largest layout shift 0.0234 (`/`), 0KB of JavaScript on every route.
 - `tools/check.mjs`: all 9 routes clean at 1280 and 390.
 
 ## Launch checklist

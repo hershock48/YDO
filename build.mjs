@@ -57,7 +57,7 @@ const orgSchema = {
 
 function shell({ path: p, title, desc, body, current, noindex = false, card = "og" }) {
   const links = () => nav.map(([t, h]) => `<a href="${h}"${current === h ? ' aria-current="page"' : ""}>${t}</a>`).join("");
-  const logo = `<a class="logo" href="/" aria-label="${esc(site.name)}, home"><img src="${A}/logo-ydo-96.webp" alt="" width="96" height="96"><span class="wm">Youth Development Organization<span class="sub">Uganda</span></span></a>`;
+  const logo = `<a class="logo" href="/" aria-label="${esc(site.name)}, home"><img src="${A}/logo-ydo-96.webp" alt="" width="96" height="96"><span class="wm"><span class="full">Youth Development Organization</span><span class="abbr">YDO</span><span class="sub">Uganda</span></span></a>`;
   return `<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8">
@@ -80,12 +80,13 @@ ${p === "/404" ? "" : `<link rel="canonical" href="${url(p)}">\n`}${noindex ? `<
 <link rel="preload" href="${A}/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${A}/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>${p === "/" ? `\n<link rel="preload" href="${A}/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>` : ""}
 <link rel="stylesheet" href="/site.css">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 ${p === "/" ? `<script type="application/ld+json">${JSON.stringify(orgSchema)}</script>\n` : ""}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   ${logo}
   <nav class="main" aria-label="Main">${links()}<a class="btn sm" href="/partner"${current === "/partner" ? ' aria-current="page"' : ""}>Partner with us</a></nav>
-  <details class="mnav"><summary><span>Menu</span></summary><div class="sheet">${links()}<a class="btn" href="/partner">Partner with us</a><a class="btn ghost" href="${tel}">Call ${site.phone}</a></div></details>
+  <div class="acts"><a class="btn sm" href="/partner"${current === "/partner" ? ' aria-current="page"' : ""}>Partner</a><details class="mnav"><summary><span class="o">Menu</span><span class="c">Close</span></summary><div class="sheet">${links()}<a class="btn" href="/partner">Partner with us</a><a class="btn ghost" href="${tel}">Call ${site.phone}</a></div></details></div>
 </div><div class="stripe" aria-hidden="true"></div></header>
 <main id="main">
 ${body}
@@ -98,7 +99,7 @@ ${body}
     <div><b>Reach us</b><p><a href="${tel}">${site.phone}</a><br>${site.emails.map((e) => `<a href="mailto:${e}">${e}</a>`).join("<br>")}<br><a href="${site.facebook}" rel="noopener">Facebook</a></p></div>
     <div><b>Find us</b><p>${esc(site.office.line1)}<br>${esc(site.office.line2)}, ${esc(site.office.city)}<br>${esc(site.office.country)}</p><p>Hope Bridge campus<br>${esc(site.campus.village)}<br>${esc(site.campus.district)}</p></div>
   </div>
-  <div class="legal"><span>&copy; ${YEAR} ${esc(site.name)}. Registered in Gulu District, ${site.registration.number}.</span><span>Demo build. <a href="/before-launch">${confirm.length} things to confirm before launch</a>. <a href="https://glazedweb.com" rel="noopener">Double Dipped by Glazed Web</a>.</span></div>
+  <div class="legal"><span>&copy; ${YEAR} ${esc(site.name)}. Registered in Gulu District, ${site.registration.number}.</span><span>Demo build. <a href="/before-launch">${confirm.length} things to confirm before launch</a>. <a href="https://glazedweb.com" rel="noopener">Double Dipped by Glazed Web</a>.</span><span><a href="#main">Back to top</a></span></div>
 </div></footer>
 </body></html>`;
 }
@@ -106,14 +107,24 @@ ${body}
 // The top of an inside page. With `pic`, the photograph fills the right half on a desk and
 // sits above the words on a phone.
 const srcset = (name, sizes) => { const [w, , small] = SIZES[name]; return small ? ` srcset="${A}/${name}-${small}.jpg ${small}w, ${A}/${name}.jpg ${w}w" sizes="${sizes}"` : ""; };
-const pageHero = (k, h, lead, { extra = "", pic = "", alt = "" } = {}) => {
+const pageHero = (k, h, lead, { extra = "", pic = "", alt = "", actions = "" } = {}) => {
   const p = pic ? `<img class="ph-pic" src="${A}/${pic}.jpg"${srcset(pic, "(min-width:860px) 54vw, 100vw")} alt="${esc(alt)}" width="${SIZES[pic][0]}" height="${SIZES[pic][1]}" fetchpriority="high">` : "";
-  return `<section class="page-hero${pic ? " has-pic" : ""}">${p}<div class="wrap">${extra}<div><p class="k">${k}</p><h1>${h}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}</div></div></section>`;
+  return `<section class="page-hero${pic ? " has-pic" : ""}">${p}<div class="wrap">${extra}<div><p class="k">${k}</p><h1>${h}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}${actions ? `<div class="row">${actions}</div>` : ""}</div></div></section>`;
 };
 const needsList = (list, cls = "") => `<ol class="needs${cls}">${list.map((n, i) => `<li><span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><h3>${esc(n.name)}</h3><p>${esc(n.why)}</p></li>`).join("")}</ol>`;
-const postCard = (n) => `<article class="post">${img(n.photo, "", { sizes: "(min-width:720px) 33vw, 100vw" })}<p class="date">${n.dateLabel || fmtDate(n.date)}</p><h3><a href="/news#${n.id}">${esc(n.title)}</a></h3></article>`;
+const postCard = (n) => `<article class="post">${img(n.photo, "", { sizes: "(min-width:720px) 33vw, 100vw" })}<p class="date">${n.dateLabel || fmtDate(n.date)}</p><h3><a href="/news#${n.id}">${esc(n.title)}</a></h3><p class="ex">${esc(n.body[0])}</p></article>`;
 const partnerList = () => `<ul class="plist">${partners.map((x) => `<li><b>${x.href ? `<a href="${x.href}" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}</b><span>${esc(x.where)}</span></li>`).join("")}</ul>`;
 const reach = () => `<section class="band"><div class="wrap band-in"><div><h2>Write, call or come and see.</h2><p>Call ${site.phone} or write to ${site.emails[0]}.</p></div><div class="row"><a class="btn" href="/contact">Contact us</a><a class="btn ghost" href="${site.facebook}" rel="noopener">Follow on Facebook</a></div></div></section>`;
+const NEXT = {
+  hb: ["/hope-bridge", "Hope Bridge", "The school, the medical center and the training centre"],
+  programs: ["/programs", "Programs", "Sponsorship, GAIN, WEEP and discipleship"],
+  about: ["/about", "About YDO", "Our vision, our founder and where we work"],
+  partner: ["/partner", "Partner with us", "What the campus needs before the 2027 school year"],
+  news: ["/news", "News", "What has happened lately at Hope Bridge"],
+  contact: ["/contact", "Contact", "Call, write or find us on Facebook"],
+};
+const onward = (...keys) => `<nav class="onward" aria-label="Keep reading"><div class="wrap"><p class="k">Keep reading</p><div class="on-grid">${keys.map((k) => { const [h, t, d] = NEXT[k]; return `<a href="${h}"><b>${t}</b><span>${d}</span><i aria-hidden="true">&rarr;</i></a>`; }).join("")}</div></div></nav>`;
+const stripFig = (x, i, sizes, count) => `<figure><img src="${A}/${x.photo}.jpg"${srcset(x.photo, sizes)} alt="${esc(x.alt)}" width="${SIZES[x.photo][0]}" height="${SIZES[x.photo][1]}" loading="lazy" decoding="async"><figcaption>${count ? `<span class="n">${i + 1}/${strip.length}</span>` : ""}${esc(x.cap)}</figcaption></figure>`;
 // One part of the campus as a picture tile. The whole tile is the link.
 const tile = (c) => `<article class="tile"><img src="${A}/${c.photo}.jpg"${srcset(c.photo, "(min-width:680px) 50vw, 100vw")} alt="" width="${SIZES[c.photo][0]}" height="${SIZES[c.photo][1]}" loading="lazy" decoding="async"><span class="go" aria-hidden="true">&rarr;</span><div class="tile-in"><p class="k">${esc(c.kind)}</p><h3><a href="/hope-bridge#${c.id}">${esc(c.name)}</a></h3><p>${esc(c.short)}</p></div></article>`;
 const top = Math.max(...enrollment.map((e) => e.n));
@@ -184,9 +195,12 @@ ${enrollment.map((e) => `      <div class="bar${e.n === top ? " hi" : ""}"><span
 </div></section>
 
 <section class="sec">
-  <div class="wrap"><div class="head"><p class="k">In pictures</p><h2>Life at Hope Bridge</h2></div></div>
+  <div class="wrap"><div class="head"><p class="k">In pictures</p><h2>Life at Hope Bridge</h2><p class="hint">Swipe sideways to see all ${strip.length} photographs.</p></div>
+    <div class="pgrid">
+${strip.map((x, i) => "      " + stripFig(x, i, "25vw", false)).join("\n")}
+    </div></div>
   <div class="strip" tabindex="0" role="region" aria-label="Photographs from Hope Bridge. Scroll sideways for more.">
-${strip.map((x) => `    <figure><img src="${A}/${x.photo}.jpg"${srcset(x.photo, "(min-width:560px) 430px, 78vw")} alt="${esc(x.alt)}" width="${SIZES[x.photo][0]}" height="${SIZES[x.photo][1]}" loading="lazy" decoding="async"><figcaption>${esc(x.cap)}</figcaption></figure>`).join("\n")}
+${strip.map((x, i) => "    " + stripFig(x, i, "(min-width:560px) 430px, 78vw", true)).join("\n")}
   </div>
 </section>
 
@@ -229,6 +243,7 @@ ${campus.map((c, i) => `
   <p class="lead">A healthy child learns better. A mother who can read and earn is better able to keep her child in school. That is why the classrooms, the medical center and the training centre share one piece of ground.</p>
   <p><a class="btn" href="/partner">What the campus needs next</a></p>
 </div></section>
+${onward("programs", "news")}
 ${reach()}`;
 
 // ------------------------------------------------------------------ programs
@@ -245,6 +260,7 @@ ${programs.map((g, i) => `
   <p class="lead">Hope Bridge School, Hope Bridge Medical Center, the Vocational Training Centre and the adult literacy class have their own page.</p>
   <p><a class="btn" href="/hope-bridge">See Hope Bridge</a></p>
 </div></section>
+${onward("about", "partner")}
 ${reach()}`;
 
 // ------------------------------------------------------------------ about
@@ -283,11 +299,12 @@ ${pageHero("Since " + site.since, "About YDO", "We are a community organization 
   <div><p class="k">What we hold to</p><h2>Our values</h2>
     <ul class="values">${values.map((v) => `<li>${v}</li>`).join("")}</ul></div>
 </div></section>
+${onward("hb", "partner")}
 ${reach()}`;
 
 // ------------------------------------------------------------------ partner
 const partner = () => `
-${pageHero("Before the 2027 school year", "Partner with us", "Hope Bridge is growing faster than its buildings. This is what the campus needs, and how you can help.", { pic: "partner", alt: "Kevin Hershock of Be A Number hands a wrapped gift to a woman outside the tailoring classroom while other women look on" })}
+${pageHero("Before the 2027 school year", "Partner with us", "Hope Bridge is growing faster than its buildings. This is what the campus needs, and how you can help.", { pic: "partner", alt: "Kevin Hershock of Be A Number hands a wrapped gift to a woman outside the tailoring classroom while other women look on", actions: `<a class="btn" href="${ban.give}" rel="noopener">Give through ${esc(ban.short)}</a><a class="btn ghost" href="#help">Ways to help</a>` })}
 
 <section class="sec"><div class="wrap">
   <div class="head"><p class="k">The list</p><h2>What the campus needs</h2><p class="lead">Enrollment went from 65 to 90 in one term. These six things come first.</p></div>
@@ -309,6 +326,7 @@ ${pageHero("Before the 2027 school year", "Partner with us", "Hope Bridge is gro
   <div><p class="k">Friends of YDO</p><h2>Who we work with</h2>
     ${partnerList()}</div>
 </div></section>
+${onward("hb", "news")}
 ${reach()}`;
 
 // ------------------------------------------------------------------ news
@@ -320,11 +338,12 @@ ${news.map((n) => `  <article class="entry" id="${n.id}">${img(n.photo, n.alt)}<
   </div>
   <p class="after"><a class="btn ghost" href="${site.facebook}" rel="noopener">More on our Facebook page</a></p>
 </div></section>
+${onward("hb", "partner")}
 ${reach()}`;
 
 // ------------------------------------------------------------------ contact
 const contact = () => `
-${pageHero("Reach us", "Contact", "Call, write or find us on Facebook. We are glad to hear from you.")}
+${pageHero("Reach us", "Contact", "Call, write or find us on Facebook. We are glad to hear from you.", { pic: "assembly", alt: "Learners and teachers at morning assembly outside the Hope Bridge School classroom block", actions: `<a class="btn" href="${tel}">Call ${site.phone}</a><a class="btn ghost" href="mailto:${site.emails[0]}">Email us</a>` })}
 <section class="sec"><div class="wrap">
   <div class="reach">
     <article><p class="k">Phone</p><h2><a href="${tel}">${site.phone}</a></h2><p>Uganda is on East Africa Time, three hours ahead of GMT.</p></article>

@@ -67,7 +67,7 @@ for (const [w, h, name] of [[1280, 900, "desk"], [390, 844, "phone"]]) {
     await page.waitForTimeout(300);
     const m = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth,
-      broken: [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute("src")),
+      broken: [...document.images].filter((i) => i.getClientRects().length && (!i.complete || i.naturalWidth === 0)).map((i) => i.getAttribute("src")),
       h1: document.querySelector("h1")?.innerText, title: document.title,
       emDash: (document.body.innerText.match(/[\u2014\u2013]/g) || []).length,
     }));

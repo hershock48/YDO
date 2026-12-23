@@ -211,7 +211,7 @@ export const timeline = [
 // or on beanumber.org. Kevin has not yet read the wording.
 export const faq = [
   ["Where does a gift made through Be A Number go?", "Be A Number sends support to YDO for the school, the medical center and the training centre at Hope Bridge. Our team in Omoro District plans and runs the work."],
-  ["Is my gift tax-deductible?", "Be A Number is a registered 501(c)(3) charity in the United States, and it sends a receipt for every gift. Ask your own tax adviser how that applies to you."],
+  ["Is my gift tax-deductible?", "Be A Number is a registered 501(c)(3) charity in the United States, and it emails a receipt for each gift made on its website. Ask your own tax adviser how that applies to you."],
   ["How does sponsoring a child work?", "Sponsorship covers a child's schooling and medical care. You and the child write to each other, and you are welcome to visit. It is arranged through Be A Number."],
   ["Can I pay for one thing on the list, such as the well?", "Yes. Write to info@theyouth.world first, so that we can tell you what it would take and agree on how the gift is used."],
   ["Can I visit Hope Bridge?", "Yes. The campus has a lodge for visitors. Write ahead so that we can meet you."],

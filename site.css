@@ -418,3 +418,23 @@ nav.main a[aria-current]:not(.btn){box-shadow:inset 0 -2px 0 var(--gold);border-
 .onward a:hover i{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 /* Footer rows are taller where a finger does the tapping. */
 @media(pointer:coarse){.foot p{line-height:2.5}}
+
+/* ---- Films and figures ---- */
+.films{display:grid;gap:22px;margin-top:40px}
+@media(min-width:720px){.films{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}}
+.fb{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--ink3)}
+.fb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.split .film{margin-top:26px}
+.gallery+.films{margin-top:18px}
+.film figcaption{margin-top:10px;display:flex;justify-content:space-between;gap:12px;font-size:.95rem;font-weight:600;color:var(--head)}
+.film figcaption span{font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
+.gallery .fb{aspect-ratio:3/2}
+.src{margin-top:16px;font-size:.88rem;color:var(--mute)}
+.sec.tight{padding:36px 0 0}
+@media(min-width:860px){.sec.tight{padding:56px 0 0}}
+.band4{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.band4>div{background:var(--ink2);padding:22px 20px 20px}
+@media(min-width:860px){.band4{grid-template-columns:repeat(4,1fr)}}
+.band4 dt{font:600 clamp(2.7rem,5vw,3.5rem)/.9 var(--serif);letter-spacing:-.01em;color:var(--gold);font-variant-numeric:lining-nums}
+.band4 dd{margin-top:10px;font-size:.93rem;line-height:1.35;color:var(--head)}
+.band4 dd span{display:block;color:var(--mute);font-size:.82rem;margin-top:3px}

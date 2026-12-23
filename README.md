@@ -85,7 +85,7 @@ read it closely.
 
 ### What is not confirmed
 
-Thirteen questions print on `/before-launch`, written to Simon. The footer of every page
+Fifteen questions print on `/before-launch`, written to Simon. The footer of every page
 counts them and links there. Take the footer line and that page down once he has answered.
 
 Kevin settled two on 2026-12-22: enrollment is 90, and (269) 274-3203 on the old site is his
@@ -195,6 +195,20 @@ set `MSYS_NO_PATHCONV=1` or the home route becomes `C:/Program Files/Git/`.
 - **Pages open fast and change smoothly.** A speculation rule lets the browser fetch a page
   when a pointer rests on its link, and a view transition cross-fades between pages. Both
   are plain HTML and CSS. A browser that knows neither ignores them.
+- **Films.** Four short films that Simon's team shot on a phone and sent to Kevin by
+  WhatsApp: three from graduation day and one of the adult literacy class. The front page
+  carries one and Hope Bridge carries all four. A film is not fetched until someone presses
+  play, but its poster loads with the page, and three posters on the front page slowed its
+  first picture by half a second. Each film was cut with ffmpeg (already in
+  `Glazedweb\_tools`), which also strips the location data:
+  `ffmpeg -i in.mp4 -map_metadata -1 -vf scale=640:360 -c:v libx264 -crf 30 -maxrate 480k -bufsize 960k -preset slow -pix_fmt yuv420p -c:a aac -b:a 48k -ac 1 -movflags +faststart out.mp4`
+- **Be A Number's figures are used and marked.** Six acres, 30 staff and volunteers, more
+  than 700 patients in 2025 and 68 adults trained in 2025 come from beanumber.org/founder,
+  not from YDO. The Hope Bridge page says so under the figures, `data.mjs` tags each one
+  `BAN`, and `/before-launch` asks Simon to confirm them. Other figures on that page
+  (a school built for 380, 60 women in training, a visitors' lodge) are left off until he does.
+- **The partner page tells how Be A Number works with YDO**, with Kevin's photograph, the
+  numbered shirts and this year's Christmas gift. No amounts.
 - **Buttons that leave the site carry an arrow**, so nobody is surprised to land on
   beanumber.org or Facebook.
 - **Hope Bridge first.** The old site led with a list of programs. Everything YDO has
@@ -211,8 +225,8 @@ Run against the local server with the Glaze harnesses from the `glazedweb` check
 - `audit.mjs`, 8 routes at 390 and 1440: 0 accessibility violations, no overflow, no console
   errors, no 4xx.
 - `width-check.mjs`, 8 routes at 320 and 768: 0 violations, no overflow.
-- `perf-check.mjs`, slow-phone profile: slowest Largest Contentful Paint 1972ms
-  (`/programs`), largest layout shift 0.0234 (`/`), 0KB of JavaScript on every route.
+- `perf-check.mjs`, slow-phone profile: slowest Largest Contentful Paint 2148ms
+  (`/hope-bridge`), largest layout shift 0.0528 (`/`), 0KB of JavaScript on every route.
 - `tools/check.mjs`: all 9 routes clean at 1280 and 390.
 
 ## Launch checklist
@@ -259,7 +273,7 @@ From `glaze/launch.md`. Ticked boxes were measured. Unticked boxes are still ope
 
 ### Still to do before launch
 
-- [ ] Simon answers the thirteen questions on `/before-launch`.
+- [ ] Simon answers the fifteen questions on `/before-launch`.
 - [x] Photograph consent. Kevin, 2026-12-22.
 - [ ] Original logo files received and the icons recut.
 - [ ] The bare address pointed at this project.

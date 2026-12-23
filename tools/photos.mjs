@@ -51,6 +51,7 @@ const JOBS = [
   ["children", B + "images__story__kids-hugging.jpg", 1200, 900, [0, 0, 1]],
   ["simon", B + "images__story__simon-leader.jpg", 900, 1200, [0, 0, 1]],
   ["water", B + "images__impact-page__secondary-image.jpg", 900, 1200, [0, 0, 1]],
+  ["kevin", B + "images__story__kevin-elder.jpg", 1200, 900, [0, 0, 1]],
   ["partner", B + "images__impact__mother-child-portrait.jpg", 1200, 675, [0, 0, 1]],
 ];
 

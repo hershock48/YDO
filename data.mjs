@@ -5,6 +5,9 @@
  *   NL  YDO-Uganda Quarterly Impact Newsletter, July to September 2026 (PDF)
  *   FB  facebook.com/youthdevelopmentorganizationuganda, posts read 2026-12-22
  *   OLD the site at theyouth.world as it stood on 2026-12-22
+ *   BAN Be A Number's own published pages and posts (beanumber.org/founder, its October 2026
+ *       newsletter and its Facebook posts), which report what Simon's team sent Kevin
+ *   WA  photographs and videos Simon's team sent Kevin by WhatsApp, November and December 2026
  *
  * Anything Simon has not confirmed is on the `confirm` list at the bottom and prints on
  * /before-launch. Money never appears on this site: no totals, no price per child.
@@ -36,6 +39,7 @@ export const ban = {
   give: "https://www.beanumber.org/donate",
   where: "Marshall, Michigan",
   status: "a registered 501(c)(3) charity in the United States",
+  founder: "Kevin Hershock", founded: 2010, firstVisit: 2011, // BAN /founder
 };
 
 // The numbers on the front page. Each carries its date, because they move.
@@ -45,6 +49,24 @@ export const figures = [
   { n: "20", label: "women in the adult literacy class", when: "December 2026" }, // FB 2026-12-11
   { n: "2012", label: "the year we registered in Gulu", when: "" }, // OLD
 ];
+
+// The campus in four numbers, on the Hope Bridge page. All four are BAN /founder, and all
+// four are on the confirm list for Simon.
+export const campusFacts = [
+  { n: "6", label: "acres of community land in Omoro District", when: "" },
+  { n: "30", label: "local staff and volunteers", when: "" },
+  { n: "700+", label: "patients treated at the medical center", when: "2025" },
+  { n: "68", label: "adults finished vocational and construction training", when: "2025" },
+];
+
+// Films. Simon's team shot them on a phone and sent them to Kevin (WA). Each was cut to
+// 640 by 360 with its location data removed; the command is in the README.
+export const films = {
+  procession: { title: "The walk to the ceremony", len: "1:11", label: "Film: the brass band, the graduates in caps and gowns and their families walk the road to Hope Bridge School" },
+  blackboard: { title: "A graduate at the blackboard", len: "0:45", label: "Film: a graduate in a gown writes on a blackboard in front of the seated graduates and the crowd" },
+  dancers: { title: "Traditional dancers on the field", len: "0:40", label: "Film: traditional dancers perform on the field at the graduation" },
+  literacy: { title: "The adult literacy class at work", len: "0:54", label: "Film: women at wooden desks write in exercise books during the adult literacy class" },
+};
 
 // Enrollment by term, for the chart on the front page. NL.
 export const enrollment = [
@@ -66,26 +88,29 @@ export const campus = [
       "Hope Bridge Nursery and Primary School closed Term II of 2026 with 65 learners. Term III opened on September 14, 25 more children joined, and enrollment reached 90.", // NL
       "Teachers check each child's progress through the term and give extra help where a child has fallen behind. Learners get meals at school and medical help when they need it.", // NL
       "Lessons come with spiritual mentorship and character formation. The school's motto is \"Learning in Christ, Living with Purpose.\"", // NL
-      "On November 27, 2026, the school held its first graduation ceremony.", // FB
+      "On November 27, 2026, the school held its first graduation. The top class, the last year of nursery, finished and starts Primary 1 in the new year.", // FB, BAN post 2026-11-30
     ],
   },
   {
     id: "medical", name: "Hope Bridge Medical Center", kind: "Health care",
     photo: "outreach", alt: "A health worker vaccinating young children outdoors, with the Hope Bridge School buildings behind",
     short: "A place to be treated, for learners at the school and for families who live nearby.",
-    facts: ["Open to learners and neighbors", "Vaccination day in 2026"],
+    facts: ["Open to learners and neighbors", "More than 700 patients in 2025", "Vaccination day in 2026"],
     body: [
       "Hope Bridge Medical Center treats learners at the school and people from the surrounding community. It helps the school deal with health problems that would otherwise interrupt a child's learning.", // NL
       "Between July and September 2026 the school hosted a measles and rubella vaccination day for children aged 8 months to 5 years, which brought that care closer to families nearby.", // NL
+      "A community health team set up beside the school field, and families from the villages around the school brought their youngest children.", // BAN newsletter, October 2026
+      "In 2025 the medical center treated more than 700 patients.", // BAN /founder
     ],
   },
   {
     id: "vocational", name: "Hope Bridge Vocational Training Centre", kind: "Skills for work",
     photo: "sewing", alt: "Women at sewing machines in the tailoring classroom, its yellow walls painted with murals",
     short: "A tailoring classroom where women learn a trade they can earn from.",
-    facts: ["Tailoring", "Home of the adult literacy class"],
+    facts: ["Tailoring", "68 adults trained in 2025", "Home of the adult literacy class"],
     body: [
       "The Vocational Training Centre teaches tailoring in a classroom with its own sewing machines.", // BAN photographs; the course list is on the confirm list
+      "In 2025, 68 adults completed vocational and construction training.", // BAN /founder
       "The same building hosts the adult literacy class.", // FB 2026-12-04
     ],
   },
@@ -97,6 +122,7 @@ export const campus = [
     body: [
       "We opened the Functional Adult Literacy class on December 1, 2026, for women who did not go to school as children. On the fourth day there were 20 learners.", // FB
       "They are learning to hold a pen, write their names, read simple words and work with numbers. We believe education has no age limit.", // FB
+      "The first lessons were the Acholi alphabet, the five vowels and the first syllables: BA, CA, DA, GA. The learners come from our community and the ones around it.", // WA, the board of 2026-12-11
     ],
   },
 ];
@@ -166,8 +192,10 @@ export const strip = [
 // The years on the About page. 2006 and 2016 are public history, the rest is YDO's own.
 export const timeline = [
   { year: "2006", text: "The war in Northern Uganda ends after about twenty years. Families begin to leave the displacement camps and go home." },
+  { year: "2011", text: "Kevin Hershock of Be A Number comes to Northern Uganda for the first time. Be A Number is now our partner in the United States." }, // BAN /founder
   { year: "2012", text: "YDO registers with Gulu District Community Development Services, number CDR/4980." }, // OLD
   { year: "2016", text: "Omoro District is created out of Gulu District. Our office stays in Gulu." },
+  { year: "2025", text: "The medical center treats more than 700 patients, and 68 adults finish vocational and construction training." }, // BAN /founder
   { year: "2026", text: "Hope Bridge School reaches 90 learners and holds its first graduation. The adult literacy class opens in December." }, // NL, FB
 ];
 
@@ -193,6 +221,8 @@ export const news = [
     photo: "band", alt: "Children in graduation gowns and caps walk past a brass band at Hope Bridge School",
     body: [
       "Children in caps and gowns walked the red road to the school while a brass band played.",
+      "They are the top class, the last year of nursery. In the new year they start Primary 1.", // BAN post 2026-11-30
+      "The ceremony was held on the field under a tent, with traditional dancers and families from the village. Graduates showed their parents what they had learned by writing on a blackboard and reading it back to the crowd.", // WA videos
     ],
   },
   {
@@ -225,5 +255,7 @@ export const confirm = [
   { id: "inbox", q: "Which email address should the site send people to?", why: "It lists info@theyouth.world and scholarship.uganda@gmail.com. Tell us which one you read every day." },
   { id: "whatsapp", q: "Is +256 777 325490 on WhatsApp?", why: "If it is, the site can carry a WhatsApp button, which is how most visitors in Uganda will want to reach you." },
   { id: "logo", q: "Can you send the original logo files for YDO and Hope Bridge School?", why: "The ones on the site were lifted from the newsletter and are small." },
+  { id: "figures", q: "Are these figures right: six acres, 30 staff and volunteers, more than 700 patients in 2025, and 68 adults trained in 2025?", why: "They come from Be A Number's website, not from you. They are on the Hope Bridge page and the About page. Correct any that are off." },
+  { id: "worcester", q: "Should the University of Worcester be listed as a partner?", why: "Be A Number's site names it. The new site does not, because none of your own posts mention it." },
   { id: "photos", q: "Can you send more photographs?", why: "We need the inside of the medical center, the teachers, and the vocational students with their work. Photographs taken with the phone held sideways work best." },
 ];

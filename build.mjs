@@ -18,7 +18,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { site, ban, figures, enrollment, quote, campus, programs, needs, partners, strip, timeline, values, news, confirm } from "./data.mjs";
+import { site, ban, figures, campusFacts, films, enrollment, quote, campus, programs, needs, partners, strip, timeline, values, news, confirm } from "./data.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const A = "/assets";
@@ -115,6 +115,11 @@ const needsList = (list, cls = "") => `<ol class="needs${cls}">${list.map((n, i)
 const postCard = (n) => `<article class="post">${img(n.photo, "", { sizes: "(min-width:720px) 33vw, 100vw" })}<p class="date">${n.dateLabel || fmtDate(n.date)}</p><h3><a href="/news#${n.id}">${esc(n.title)}</a></h3><p class="ex">${esc(n.body[0])}</p></article>`;
 const partnerList = () => `<ul class="plist">${partners.map((x) => `<li><b>${x.href ? `<a href="${x.href}" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}</b><span>${esc(x.where)}</span></li>`).join("")}</ul>`;
 const reach = () => `<section class="band"><div class="wrap band-in"><div><h2>Write, call or come and see.</h2><p>Call ${site.phone} or write to ${site.emails[0]}.</p></div><div class="row"><a class="btn" href="/contact">Contact us</a><a class="btn ghost" href="${site.facebook}" rel="noopener">Follow on Facebook</a></div></div></section>`;
+// One film. The film itself is not fetched until someone presses play. Its poster loads with
+// the page even when it is far down, and three of them slowed the front page's first picture
+// by half a second, so the front page carries one film and Hope Bridge carries the rest.
+// (A lazy image behind a see-through player does not work: Chrome paints an empty player gray.)
+const film = (k) => `<figure class="film"><div class="fb"><video controls preload="none" playsinline poster="${A}/film/${k}.jpg" width="640" height="360" aria-label="${esc(films[k].label)}"><source src="${A}/film/${k}.mp4" type="video/mp4"></video></div><figcaption>${esc(films[k].title)}<span>${films[k].len}</span></figcaption></figure>`;
 const NEXT = {
   hb: ["/hope-bridge", "Hope Bridge", "The school, the medical center and the training centre"],
   programs: ["/programs", "Programs", "Sponsorship, GAIN, WEEP and discipleship"],
@@ -175,7 +180,8 @@ ${enrollment.map((e) => `      <div class="bar${e.n === top ? " hi" : ""}"><span
   <div><p class="k">${fmtDate("2026-11-27")}</p><h2>The school's <em>first graduation</em></h2>
     <p>Hope Bridge School held its first graduation ceremony this November. The graduates walked the road to the school in caps and gowns.</p>
     <p>Graduates wrote on a blackboard in front of the crowd. One line read, "My school is Hope Bridge."</p>
-    <p><a class="more" href="/hope-bridge#school">About the school ${arrow}</a></p></div>
+    ${film("procession")}
+    <p><a class="more" href="/hope-bridge#school">More films from graduation day ${arrow}</a></p></div>
 </div></section>
 
 <section class="sec raised"><div class="wrap split flip">
@@ -223,6 +229,10 @@ ${reach()}`;
 const hopeBridge = () => `
 ${pageHero("The campus in " + esc(site.campus.district), "Hope Bridge", "A school, a medical center and a vocational training centre, built side by side in " + esc(site.campus.village) + ".", { pic: "graduates", alt: "Children in black graduation gowns and caps walk along a red dirt road with their teachers", extra: `<img class="crest" src="${A}/logo-hopebridge-320.webp" alt="Hope Bridge School crest, with the motto Learning in Christ, Living with Purpose" width="320" height="320">` })}
 <nav class="jump" aria-label="On this page"><div class="wrap">${campus.map((c) => `<a href="#${c.id}">${esc(c.name.replace("Hope Bridge ", ""))}</a>`).join("")}</div></nav>
+<section class="sec tight"><div class="wrap">
+  <dl class="band4">${campusFacts.map((f) => `<div><dt>${esc(f.n)}</dt><dd>${esc(f.label)}${f.when ? `<span>${esc(f.when)}</span>` : ""}</dd></div>`).join("")}</dl>
+  <p class="src">These four figures are as reported by our partner ${esc(ban.name)}.</p>
+</div></section>
 ${campus.map((c, i) => `
 <section class="sec${i % 2 ? " raised" : ""}" id="${c.id}"><div class="wrap split${i % 2 ? " flip" : ""}">
   ${img(c.photo, c.alt)}
@@ -232,8 +242,14 @@ ${campus.map((c, i) => `
   ${img("nursery", "Young children at red desks in a blue classroom while a teacher leans over one of them", { sizes: "(min-width:720px) 33vw, 100vw" })}
   ${img("blackboard", "A child in a graduation gown writes on a blackboard that reads: I am in top class. My school is Hope Bridge", { sizes: "(min-width:720px) 33vw, 100vw" })}
   ${img("classroom", "A teacher stands among learners seated at wooden desks in a blue classroom", { sizes: "(min-width:720px) 33vw, 100vw" })}
-</div></div>` : ""}${c.id === "literacy" ? `
-<div class="wrap"><div class="gallery two">
+</div>
+<div class="films">
+  ${film("procession")}
+  ${film("blackboard")}
+  ${film("dancers")}
+</div><p class="src">Graduation day, November 27, 2026, filmed on a phone by our team.</p></div>` : ""}${c.id === "literacy" ? `
+<div class="wrap"><div class="gallery">
+  ${film("literacy")}
   ${img("literacy-board", "A blackboard on a brick wall with the alphabet and syllables written in chalk")}
   ${img("literacy-writing", "A woman in a pink headscarf writes letters in an exercise book")}
 </div></div>` : ""}</section>`).join("")}
@@ -289,7 +305,8 @@ ${pageHero("Since " + site.since, "About YDO", "We are a community organization 
 <section class="sec raised"><div class="wrap split flip">
   ${img("simon", "Simon Peter Wilobo, founder of YDO, standing among granite boulders in Northern Uganda", { cls: "tall" })}
   <div><p class="k">${esc(site.founder.role)}</p><h2>${esc(site.founder.name)}</h2>
-    <p>Simon Peter Wilobo founded YDO and leads it. He lived through the aftermath of the war in Northern Uganda and has long worked in community service and child sponsorship.</p>
+    <p>Simon Peter Wilobo founded YDO and leads it. He is Acholi and grew up in Northern Uganda during the war. He has long worked in community service and child sponsorship.</p>
+    <p>Today he leads a team of 30 local staff and volunteers.</p>
     <p>You can reach him through the office on <a href="${tel}">${site.phone}</a>.</p></div>
 </div></section>
 
@@ -321,7 +338,16 @@ ${pageHero("Before the 2027 school year", "Partner with us", "Hope Bridge is gro
   </div>
 </div></section>
 
-<section class="sec" id="partners"><div class="wrap split flip">
+<section class="sec" id="be-a-number"><div class="wrap split">
+  ${img("kevin", "Kevin Hershock of Be A Number stands beside an elder of the community under a large tree")}
+  <div><p class="k">Our partner in the United States</p><h2>How ${esc(ban.short)} works with us</h2>
+    <p>${esc(ban.founder)} started ${esc(ban.short)} in Michigan in ${ban.founded} and first came to Northern Uganda in ${ban.firstVisit}. ${esc(ban.short)} raises support in the United States. Our team in ${esc(site.campus.district)} plans and runs the work.</p>
+    <p>Every ${esc(ban.short)} shirt carries a number, and every number belongs to a child at Hope Bridge. The person who wears the shirt enters the number at beanumber.org and meets that child.</p>
+    <p>This Christmas their supporters are giving every child at the school new clothes and shoes.</p>
+    <p><a class="btn" href="${ban.url}" rel="noopener">Visit beanumber.org</a></p></div>
+</div></section>
+
+<section class="sec raised" id="partners"><div class="wrap split flip">
   ${img("water", "A visitor from Be A Number carries two yellow jerrycans of water along a footpath, with two young girls walking beside him", { cls: "tall" })}
   <div><p class="k">Friends of YDO</p><h2>Who we work with</h2>
     ${partnerList()}</div>

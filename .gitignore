@@ -33,3 +33,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# originals for tools/photos.mjs, this machine only
+/_src/
+/tools/out/

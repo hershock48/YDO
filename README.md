@@ -1,91 +1,236 @@
-# Youth Development Organisation Uganda (YDO) Website
+# Youth Development Organization Uganda
 
-A website for Youth Development Organisation Uganda (YDO), a community-based organization in Northern Uganda focused on rehabilitation and empowerment in post-conflict regions.
+The website for Youth Development Organization Uganda (YDO), the community organization in
+Northern Uganda that runs Hope Bridge School, Hope Bridge Medical Center and the Hope Bridge
+Vocational Training Centre in Omoro District. YDO is the partner in Uganda of Be A Number,
+International.
 
-## About
+This is a rebuild made in December 2026. It is a demo until Simon Peter Wilobo, who founded
+and leads YDO, has read it and answered the questions on `/before-launch`.
 
-YDO provides education support, psycho-social services, vocational training, life skills development, and advocacy for children, women, and vulnerable populations in Northern Uganda. The organization serves as a core implementation partner with Be A Number, International.
+## What it is
 
-## Technology Stack
+Plain HTML and one stylesheet. No framework, no install step, no JavaScript on any page. The
+phone menu is a native `<details>` element.
 
-- **Next.js 16.1.1** - React framework
-- **React 19.2.3** - UI library
-- **TypeScript** - Type safety
-- **Tailwind CSS 4** - Styling
-- **Node.js** - Runtime environment
+| Page | File | What it carries |
+| --- | --- | --- |
+| `/` | `index.html` | Who YDO is, the four parts of the campus, what it needs, latest news |
+| `/hope-bridge` | `hope-bridge.html` | The school, the medical center, the vocational centre, adult literacy |
+| `/programs` | `programs.html` | Child sponsorship, GAIN, WEEP, Gospel Discipleship |
+| `/about` | `about.html` | Vision, mission, where YDO works, Simon, registration, values |
+| `/partner` | `partner.html` | The six needs and four ways to help |
+| `/news` | `news.html` | Five dated updates |
+| `/contact` | `contact.html` | Phone, email, office, campus, Facebook |
+| `/before-launch` | `before-launch.html` | The questions for Simon. Not indexed. |
+| any other address | `404.html` | A real not-found page with links out |
 
-## Getting Started
+Old addresses redirect in `vercel.json`: `/contact-us`, `/impact`, `/partnership`.
 
-### Prerequisites
+## How to run it
 
-- Node.js 18+ installed
-- npm or yarn package manager
-
-### Installation
-
-1. Install dependencies:
-```bash
-npm install
-```
-
-2. Run the development server:
-```bash
-npm run dev
-```
-
-3. Open [http://localhost:3002](http://localhost:3002) in your browser.
-
-The development server runs on port 3002 (different from Be A Number's port 3001) to allow both sites to run simultaneously.
-
-## Project Structure
+Node is the only requirement. Nothing to install.
 
 ```
-YDO/
-├── src/
-│   └── app/
-│       ├── about/          # About Us page
-│       ├── programs/       # Programs page
-│       ├── impact/         # Impact page
-│       ├── partnership/    # Partnership page
-│       ├── contact/        # Contact page
-│       ├── layout.tsx      # Root layout
-│       ├── page.tsx        # Homepage
-│       └── globals.css     # Global styles
-├── public/                 # Static assets (images, etc.)
-├── package.json
-├── tsconfig.json
-└── next.config.ts
+node build.mjs          # writes every .html page, sitemap.xml and robots.txt from data.mjs
+node tools/serve.mjs    # serves the folder at http://127.0.0.1:4192
 ```
 
-## Available Scripts
+The pages are committed, so the host serves them as they are. `vercel.json` sets
+`"framework": null` because the Vercel project was created for the old Next.js app.
 
-- `npm run dev` - Start development server (port 3002)
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
+`node build.mjs` stops with an error if any page contains a long dash or a dollar amount.
 
-## Design
+The two tools below borrow `sharp` and Playwright from the `glazedweb` checkout beside this
+one (`C:/Users/hersh/Glazedweb/glazedweb`). They are for the studio's machine only.
 
-The website features:
-- Warm color scheme (orange/blue) distinct from Be A Number's gray/black palette
-- Youth-focused, community-centered design
-- Responsive layout for all devices
-- Clear navigation and accessible structure
+```
+node tools/photos.mjs         # cuts every photograph and logo in assets/ from _src/
+node tools/check.mjs --card   # renders every page at desktop and phone width, reports
+                              # errors, and writes the link card to assets/og.jpg
+```
 
-## Deployment
+## Where the content lives
 
-The site can be deployed to Vercel, Netlify, or any platform supporting Next.js applications.
+`data.mjs` holds every fact: names, numbers, dates, addresses, program text, the needs, the
+news items and the questions for Simon. A correction is one edit there and then
+`node build.mjs`. Page layout and the few sentences that join the facts are in `build.mjs`.
+Colors, type and spacing are in `site.css`.
 
-## Partnership
+To add a news item, add an entry at the top of `news` in `data.mjs` with a date, a title, a
+photo name from `assets/` and one or two sentences, then run `node build.mjs`.
 
-YDO is a core implementation partner with [Be A Number, International](https://beanumber.org), a U.S.-based 501(c)(3) nonprofit focused on building sustainable community systems in Northern Uganda.
+### Where each fact came from
 
-## Contact
+All three sources are YDO's own. Each fact in `data.mjs` is tagged with one.
 
-- **Email:** info@theyouth.world
-- **Location:** Omoro District, Northern Uganda
-- **Website:** https://theyouth.world
+- **NL**: YDO-Uganda Quarterly Impact Newsletter, July to September 2026 (PDF). Enrollment
+  (65, then 25 new, then 90), Term III opening on September 14, 2026, the vaccination day,
+  the medical center, and the first five needs.
+- **FB**: facebook.com/youthdevelopmentorganizationuganda, posts read on 2026-12-22. The
+  first graduation on November 27, 2026, the adult literacy class opening on December 1,
+  2026 in Yito Duny Village, 20 learners on day four, the library, computer lab and desks,
+  the office address, and the three partners.
+- **OLD**: the site at theyouth.world as it stood on 2026-12-22. Vision, mission, the four
+  programs, the six values, the Gulu District registration and the contact details.
 
-## License
+The paragraph about the war on `/about` is general history, not a YDO source. Simon should
+read it closely.
 
-Copyright © 2025 Youth Development Organisation Uganda. All rights reserved.
+### What is not confirmed
+
+Fourteen questions print on `/before-launch`, written to Simon. The footer of every page
+counts them and links there. Take the footer line and that page down once he has answered.
+
+The ones that change what the site says: today's enrollment (the newsletter says 90, a
+Facebook post from the first week of term said 70), whether the whole campus is in Yito Duny
+Village, which trades the vocational centre teaches (the site says tailoring only), whether
+all four programs are running, and which email address is read every day.
+
+## Photographs
+
+Eighteen photographs come from Be A Number's public site and four from the newsletter. The
+originals sit in `_src/`, which is not in the repository. `tools/photos.mjs` crops them, and
+`sharp` drops all camera data on the way out, so no file in `assets/` carries a location.
+
+Each crop was looked at full size. File names in Be A Number's folders do not describe what
+the pictures show, so every caption and alt text here was written from the picture itself.
+
+**Before launch, Simon needs to say that YDO is happy for each of these photographs to be on
+its site.** They show children and families at Hope Bridge.
+
+The two logos were lifted out of the newsletter PDF and are small (296 and 320 pixels). The
+original files are on the list for Simon.
+
+## Color and contrast
+
+The navy, teal and gold are the three colors of YDO's newsletter. The crimson and sky blue
+in the stripe under the header are the two colors of the logo, used as decoration only.
+Crimson on the navy measures 3.6 to 1, which is too dim for words.
+
+Measured ratios (WCAG AA needs 4.5 for body text):
+
+| Text | on `--ink` #0b1826 | on `--ink2` #11233a | on `--ink3` #1b344f |
+| --- | --- | --- | --- |
+| `--head` #f4efe3 | 15.6 | 13.8 | 11.1 |
+| `--body` #d5dde6 | 13.1 | 11.6 | 9.3 |
+| `--mute` #a9b7c6 | 8.8 | 7.8 | 6.2 |
+| `--gold` #e3ab45 | 8.7 | 7.7 | 6.2 |
+| `--teal` #62cbbd | 9.2 | 8.1 | 6.5 |
+
+| Text on `--paper` #f4efe3 | Ratio |
+| --- | --- |
+| `--pink` #14263a (headings) | 13.4 |
+| `--pbody` #2b3b4d | 10.0 |
+| `--pmute` #4b5a6b | 6.2 |
+| `--pteal` #0b5f57 | 6.6 |
+| `--pgold` #74500a | 6.3 |
+
+The gold button carries `--ink` text at 8.7.
+
+## Traps
+
+**Two sites on one name.** On 2026-12-22 the bare address `theyouth.world` served a different
+site from `www.theyouth.world`. The bare address is a single-page app on someone else's
+Vercel deployment, last changed on 2026-12-21, with template figures on it ("50K+ Lives
+Impacted"). The `www` address is this repository's Vercel project. Launching this site means
+pointing the bare address at this project as well, and that is a DNS change for whoever
+holds the domain.
+
+**Merging to `main` deploys to `www.theyouth.world`.** The Vercel project `ydo` builds
+production from `main`. Nothing goes to `main` without Kevin.
+
+**The Vercel project still has the Next.js preset.** `vercel.json` overrides it with
+`"framework": null`. If a deployment fails looking for a Next build, change the preset to
+"Other" in the project settings.
+
+**No money on this site.** No totals and no price per child, because the site is read in
+Uganda. The build fails on a dollar amount.
+
+**A Michigan phone number is on the old site.** (269) 274-3203 was listed as a YDO contact.
+It is left off until Simon says whose it is.
+
+**The contact page has no form.** The buttons open an email with the subject filled in.
+A form needs an inbox Simon reads and a sending service, and neither is settled.
+
+**`sharp` and Playwright are borrowed.** `tools/photos.mjs` and `tools/check.mjs` load them
+from the `glazedweb` checkout. They fail on a machine without it. The site does not need
+either to build or to run.
+
+**Git Bash rewrites a bare `/`.** When passing routes to the Glaze harnesses from Git Bash,
+set `MSYS_NO_PATHCONV=1` or the home route becomes `C:/Program Files/Git/`.
+
+## Decisions
+
+- **Static pages, not Next.js.** The old draft was a Next app with seven text pages. YDO
+  needs a site that loads on a slow phone connection and that a person can correct by
+  editing one file. The whole home page is under 850KB on a phone, most of it photographs.
+- **Dark navy ground.** It is the navy of YDO's own newsletter and it lets the photographs
+  carry the page. One cream band per page breaks it up.
+- **Hope Bridge first.** The old site led with a list of programs. Everything YDO has
+  reported in 2026 happened on the campus, so the campus leads and the programs follow.
+- **Giving goes through Be A Number.** YDO has no way to take a gift online. People in the
+  United States are sent to beanumber.org/donate.
+- **Dates on the numbers.** Each figure on the home page carries its date, because
+  enrollment moves every term.
+
+## Checked on 2026-12-22
+
+Run against the local server with the Glaze harnesses from the `glazedweb` checkout.
+
+- `audit.mjs`, 8 routes at 390 and 1440: 0 accessibility violations, no overflow, no console
+  errors, no 4xx.
+- `width-check.mjs`, 8 routes at 320 and 768: 0 violations, no overflow.
+- `perf-check.mjs`, slow-phone profile: slowest Largest Contentful Paint 1204ms (`/`),
+  largest layout shift 0.0175 (`/before-launch`), 0KB of JavaScript on every route.
+- `tools/check.mjs`: all 9 routes clean at 1280 and 390.
+
+## Launch checklist
+
+From `glaze/launch.md`. Ticked boxes were measured. Unticked boxes are still open.
+
+### Correctness
+
+- [x] Zero accessibility violations from the auditor at 390px and 1440px on every route.
+- [x] Zero console errors, zero 4xx, on every route. (Local. Repeat on the deployment.)
+- [x] No PLACEHOLDER text. Open facts are on `/before-launch`.
+- [x] No form on the site, so nothing to submit. See Traps.
+- [x] No remote data source.
+- [x] Every heading, button and body run measured for contrast. See the tables above.
+
+### The visitor's experience
+
+- [x] Checked at 320, 390, 768 and 1440 wide.
+- [x] Reduced motion produces a complete page. The only motion is hover and press states.
+- [x] With JavaScript off every link works. The site ships no JavaScript.
+- [x] A real 404 in the site's own design, with links out.
+- [x] Keyboard: focus visible on every interactive element, skip link first in tab order.
+- [x] LCP under 2.5s, CLS under 0.1, JavaScript under 150KB. (Local. Repeat on the live address.)
+- [ ] Looked at on a real iPhone and a real Android phone.
+
+### Search and sharing
+
+- [x] Every route has its own title and meta description.
+- [ ] `og:image` resolves on the live address. It points at `www.theyouth.world/assets/og.jpg`,
+      which exists only after this is merged.
+- [x] Canonical URL points at `www.theyouth.world`.
+- [x] Organization structured data (type NGO) on the home page.
+- [x] `sitemap.xml` and `robots.txt` present. `.vercel.app` hosts send `noindex`.
+- [ ] Favicon set. PNG icons at 32, 96 and 180 are linked from every page. There is no
+      `favicon.ico` yet, and the icons are cut from the small newsletter logo.
+
+### Security and handover
+
+- [ ] HTTPS enforced on both the bare and the `www` address. Depends on the DNS change.
+- [x] `npm audit`: nothing to review. The project has no dependencies.
+- [x] No secret in the repo.
+- [ ] Studio credit placed ("Double Dipped by Glazed Web" in the footer) and Simon told it is there.
+- [x] README written.
+
+### Still to do before launch
+
+- [ ] Simon answers the fourteen questions on `/before-launch`.
+- [ ] Simon agrees to each photograph.
+- [ ] Original logo files received and the icons recut.
+- [ ] The bare address pointed at this project.
+- [ ] The footer demo line and `/before-launch` removed.

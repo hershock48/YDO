@@ -29,12 +29,15 @@ const JOBS = [
   ["hero", B + "images__homepage__hero-community-group.jpg", 1920, 1080, [0, 0.2, 1]],
   ["hero-1280", B + "images__homepage__hero-community-group.jpg", 1280, 720, [0, 0.2, 1]],
   ["hero-phone", B + "images__homepage__hero-community-group.jpg", 800, 640, [0.1, 0.25, 0.8]],
+  // The same gathering again, for the top of the About page.
+  ["community", B + "images__homepage__hero-community-group.jpg", 1400, 788, [0, 0.2, 1]],
   // Hope Bridge School
   ["graduates", B + "christmas__graduates-red-road.jpg", 1008, 567, [0, 0, 1]],
   ["blackboard", B + "christmas__graduation-blackboard.jpg", 1008, 567, [0, 0, 1]],
   ["band", B + "news__2026-12__graduation-band.jpg", 1008, 567, [0, 0, 1]],
   ["assembly", N + "img-5-1439x809.jpg", 1400, 788, [0, 0, 1]],
   ["classroom", N + "img-32-1439x648.jpg", 1152, 648, [0.1, 0, 0.8]],
+  ["nursery", N + "img-42-1439x809.jpg", 1400, 788, [0, 0, 1]],
   // Hope Bridge Medical Center: the vaccination day, with the school behind.
   ["outreach", N + "img-35-1439x809.jpg", 1400, 788, [0, 0, 1]],
   // Vocational Training Centre

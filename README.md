@@ -13,12 +13,15 @@ and leads YDO, has read it and answered the questions on `/before-launch`.
 Plain HTML and one stylesheet. No framework, no install step, no JavaScript on any page. The
 phone menu is a native `<details>` element.
 
+Headlines, numbers and quotations are set in Cormorant Garamond. Everything else is Inter.
+Both are open-license fonts served from `assets/fonts`.
+
 | Page | File | What it carries |
 | --- | --- | --- |
-| `/` | `index.html` | Who YDO is, the four parts of the campus, what it needs, latest news |
+| `/` | `index.html` | Who YDO is, the campus in four picture tiles, an enrollment chart, the first graduation, the needs, a row of photographs, latest news, giving |
 | `/hope-bridge` | `hope-bridge.html` | The school, the medical center, the vocational centre, adult literacy |
 | `/programs` | `programs.html` | Child sponsorship, GAIN, WEEP, Gospel Discipleship |
-| `/about` | `about.html` | Vision, mission, where YDO works, Simon, registration, values |
+| `/about` | `about.html` | Vision, mission, where YDO works, a timeline, Simon, registration, values |
 | `/partner` | `partner.html` | The six needs and four ways to help |
 | `/news` | `news.html` | Five dated updates |
 | `/contact` | `contact.html` | Phone, email, office, campus, Facebook |
@@ -35,6 +38,9 @@ Node is the only requirement. Nothing to install.
 node build.mjs          # writes every .html page, sitemap.xml and robots.txt from data.mjs
 node tools/serve.mjs    # serves the folder at http://127.0.0.1:4192
 ```
+
+In the Claude desktop app the same server is the `ydo` entry in
+`C:/Users/hersh/Glazedweb/.claude/launch.json`.
 
 The pages are committed, so the host serves them as they are. `vercel.json` sets
 `"framework": null` because the Vercel project was created for the old Next.js app.
@@ -79,25 +85,26 @@ read it closely.
 
 ### What is not confirmed
 
-Fourteen questions print on `/before-launch`, written to Simon. The footer of every page
+Thirteen questions print on `/before-launch`, written to Simon. The footer of every page
 counts them and links there. Take the footer line and that page down once he has answered.
 
-The ones that change what the site says: today's enrollment (the newsletter says 90, a
-Facebook post from the first week of term said 70), whether the whole campus is in Yito Duny
-Village, which trades the vocational centre teaches (the site says tailoring only), whether
+Kevin settled two on 2026-12-22: enrollment is 90, and (269) 274-3203 on the old site is his
+own number in Michigan.
+
+The ones that change what the site says: whether the whole campus is in Yito Duny Village, which trades the vocational centre teaches (the site says tailoring only), whether
 all four programs are running, and which email address is read every day.
 
 ## Photographs
 
-Eighteen photographs come from Be A Number's public site and four from the newsletter. The
+Thirteen photographs come from Be A Number's public site and four from the newsletter. The
 originals sit in `_src/`, which is not in the repository. `tools/photos.mjs` crops them, and
 `sharp` drops all camera data on the way out, so no file in `assets/` carries a location.
 
 Each crop was looked at full size. File names in Be A Number's folders do not describe what
 the pictures show, so every caption and alt text here was written from the picture itself.
 
-**Before launch, Simon needs to say that YDO is happy for each of these photographs to be on
-its site.** They show children and families at Hope Bridge.
+Kevin gave consent for these photographs to be used on this site on 2026-12-22. They show
+children and families at Hope Bridge.
 
 The two logos were lifted out of the newsletter PDF and are small (296 and 320 pixels). The
 original files are on the list for Simon.
@@ -128,6 +135,9 @@ Measured ratios (WCAG AA needs 4.5 for body text):
 
 The gold button carries `--ink` text at 8.7.
 
+The names on the picture tiles sit on photographs, which the auditor cannot measure. Each tile
+has a navy shade behind its words (72% to 96% opaque) and was looked at on a desk and a phone.
+
 ## Traps
 
 **Two sites on one name.** On 2026-12-22 the bare address `theyouth.world` served a different
@@ -148,7 +158,7 @@ production from `main`. Nothing goes to `main` without Kevin.
 Uganda. The build fails on a dollar amount.
 
 **A Michigan phone number is on the old site.** (269) 274-3203 was listed as a YDO contact.
-It is left off until Simon says whose it is.
+It is Kevin's number at Be A Number, not a YDO line, so it stays off unless he asks for it.
 
 **The contact page has no form.** The buttons open an email with the subject filled in.
 A form needs an inbox Simon reads and a sending service, and neither is settled.
@@ -164,9 +174,16 @@ set `MSYS_NO_PATHCONV=1` or the home route becomes `C:/Program Files/Git/`.
 
 - **Static pages, not Next.js.** The old draft was a Next app with seven text pages. YDO
   needs a site that loads on a slow phone connection and that a person can correct by
-  editing one file. The whole home page is under 850KB on a phone, most of it photographs.
+  editing one file. The front page is about 1.1MB with every photograph scrolled into view, and each
+  photograph below the first screen loads only when it is reached.
 - **Dark navy ground.** It is the navy of YDO's own newsletter and it lets the photographs
   carry the page. One cream band per page breaks it up.
+- **A serif for headlines.** The first pass was Inter throughout and read like any template.
+  Cormorant Garamond gives the headlines and numbers a voice, with gold italics for the
+  few words that matter most. The fallback is Georgia drawn at 89.4% so lines do not rewrap
+  when the font arrives.
+- **Photographs lead every page.** The campus is four picture tiles, inside pages open on a
+  photograph, and the front page has a row of eight that scrolls sideways.
 - **Hope Bridge first.** The old site led with a list of programs. Everything YDO has
   reported in 2026 happened on the campus, so the campus leads and the programs follow.
 - **Giving goes through Be A Number.** YDO has no way to take a gift online. People in the
@@ -181,8 +198,8 @@ Run against the local server with the Glaze harnesses from the `glazedweb` check
 - `audit.mjs`, 8 routes at 390 and 1440: 0 accessibility violations, no overflow, no console
   errors, no 4xx.
 - `width-check.mjs`, 8 routes at 320 and 768: 0 violations, no overflow.
-- `perf-check.mjs`, slow-phone profile: slowest Largest Contentful Paint 1204ms (`/`),
-  largest layout shift 0.0175 (`/before-launch`), 0KB of JavaScript on every route.
+- `perf-check.mjs`, slow-phone profile: slowest Largest Contentful Paint 1936ms
+  (`/programs`), largest layout shift 0.0528 (`/`), 0KB of JavaScript on every route.
 - `tools/check.mjs`: all 9 routes clean at 1280 and 390.
 
 ## Launch checklist
@@ -229,8 +246,8 @@ From `glaze/launch.md`. Ticked boxes were measured. Unticked boxes are still ope
 
 ### Still to do before launch
 
-- [ ] Simon answers the fourteen questions on `/before-launch`.
-- [ ] Simon agrees to each photograph.
+- [ ] Simon answers the thirteen questions on `/before-launch`.
+- [x] Photograph consent. Kevin, 2026-12-22.
 - [ ] Original logo files received and the icons recut.
 - [ ] The bare address pointed at this project.
 - [ ] The footer demo line and `/before-launch` removed.

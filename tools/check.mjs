@@ -58,6 +58,12 @@ for (const [w, h, name] of [[1280, 900, "desk"], [390, 844, "phone"]]) {
       await page.waitForTimeout(220);
       await page.screenshot({ path: path.join(OUT, `${name}-${slug}-${i}.png`) });
     }
+    // A photograph in the sideways strip loads only once it is scrolled to, so walk the strip and the page first.
+    for (let y = 0; y < total; y += 500) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(60); }
+    await page.evaluate(() => document.querySelector(".strip")?.scrollIntoView({ block: "center" }));
+    for (let x = 0; x <= 4000; x += 350) { await page.evaluate((v) => document.querySelectorAll(".strip").forEach((s) => { s.scrollLeft = v; }), x); await page.waitForTimeout(120); }
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(() => document.querySelectorAll(".strip").forEach((s) => { s.scrollLeft = 0; }));
     await page.waitForTimeout(300);
     const m = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth,

@@ -40,18 +40,28 @@ export const ban = {
 
 // The numbers on the front page. Each carries its date, because they move.
 export const figures = [
-  { n: "90", label: "learners at Hope Bridge School", when: "September 2026" }, // NL
+  { n: "90", label: "learners at Hope Bridge School", when: "September 2026" }, // NL; Kevin confirmed 90 on 2026-12-22
   { n: "1st", label: "graduation at the school", when: "November 27, 2026" }, // FB
   { n: "20", label: "women in the adult literacy class", when: "December 2026" }, // FB 2026-12-11
   { n: "2012", label: "the year we registered in Gulu", when: "" }, // OLD
 ];
 
-// Hope Bridge: the campus in Omoro District.
+// Enrollment by term, for the chart on the front page. NL.
+export const enrollment = [
+  { term: "Term II, 2026", n: 65 },
+  { term: "Term III, 2026", n: 90 },
+];
+
+// The line that closes the September 2026 newsletter.
+export const quote = { text: "Every new learner is a new story of hope.", from: "YDO-Uganda quarterly newsletter, September 2026" };
+
+// Hope Bridge: the campus in Omoro District. `facts` print as short labels under each part.
 export const campus = [
   {
     id: "school", name: "Hope Bridge School", kind: "Nursery and primary",
     photo: "assembly", alt: "Learners and teachers at morning assembly outside the Hope Bridge School classroom block",
     short: "A nursery and primary school for children in Omoro District. It ended September 2026 with 90 learners.",
+    facts: ["90 learners", "Nursery and primary classes", "Meals at school", "First graduation: November 27, 2026"],
     body: [
       "Hope Bridge Nursery and Primary School closed Term II of 2026 with 65 learners. Term III opened on September 14, 25 more children joined, and enrollment reached 90.", // NL
       "Teachers check each child's progress through the term and give extra help where a child has fallen behind. Learners get meals at school and medical help when they need it.", // NL
@@ -63,6 +73,7 @@ export const campus = [
     id: "medical", name: "Hope Bridge Medical Center", kind: "Health care",
     photo: "outreach", alt: "A health worker vaccinating young children outdoors, with the Hope Bridge School buildings behind",
     short: "A place to be treated, for learners at the school and for families who live nearby.",
+    facts: ["Open to learners and neighbors", "Vaccination day in 2026"],
     body: [
       "Hope Bridge Medical Center treats learners at the school and people from the surrounding community. It helps the school deal with health problems that would otherwise interrupt a child's learning.", // NL
       "Between July and September 2026 the school hosted a measles and rubella vaccination day for children aged 8 months to 5 years, which brought that care closer to families nearby.", // NL
@@ -72,6 +83,7 @@ export const campus = [
     id: "vocational", name: "Hope Bridge Vocational Training Centre", kind: "Skills for work",
     photo: "sewing", alt: "Women at sewing machines in the tailoring classroom, its yellow walls painted with murals",
     short: "A tailoring classroom where women learn a trade they can earn from.",
+    facts: ["Tailoring", "Home of the adult literacy class"],
     body: [
       "The Vocational Training Centre teaches tailoring in a classroom with its own sewing machines.", // BAN photographs; the course list is on the confirm list
       "The same building hosts the adult literacy class.", // FB 2026-12-04
@@ -81,6 +93,7 @@ export const campus = [
     id: "literacy", name: "Functional Adult Literacy", kind: "A second chance to learn",
     photo: "literacy-class", alt: "Women seated at small wooden desks, writing in exercise books during the adult literacy class",
     short: "Reading, writing and numbers for women who never had the chance to go to school.",
+    facts: ["Opened December 1, 2026", "20 learners by day four"],
     body: [
       "We opened the Functional Adult Literacy class on December 1, 2026, for women who did not go to school as children. On the fourth day there were 20 learners.", // FB
       "They are learning to hold a pen, write their names, read simple words and work with numbers. We believe education has no age limit.", // FB
@@ -91,7 +104,7 @@ export const campus = [
 // Programs that run beyond the campus. Wording follows OLD /programs.
 export const programs = [
   {
-    id: "sponsorship", name: "Child Sponsorship", photo: "children", alt: "Four young children with their arms around each other outside a thatched home",
+    id: "sponsorship", who: "For children", name: "Child Sponsorship", photo: "children", alt: "Four young children with their arms around each other outside a thatched home",
     body: [
       "Sponsorship pays for a child's schooling and medical care, and for counseling where a child needs it.",
       "Sponsors and children write to each other and trade photographs. Sponsors are welcome to visit Uganda and meet the child they support.",
@@ -99,21 +112,21 @@ export const programs = [
     link: { text: "Sponsor a child through Be A Number", href: "https://www.beanumber.org" },
   },
   {
-    id: "gain", name: "Girls Advocacy and Information Network (GAIN)", photo: null,
+    id: "gain", who: "For girls", name: "Girls Advocacy and Information Network (GAIN)", photo: null,
     body: [
       "Many girls here miss school every month because their families cannot afford sanitary pads, and because menstruation is not spoken about. Some of them drop out.",
       "GAIN works with female students on hygiene and sanitation, so that a period does not cost a girl her place in class.",
     ],
   },
   {
-    id: "weep", name: "Women Economic Empowerment Program (WEEP)", photo: "mother", alt: "A smiling mother carrying her young daughter on her back",
+    id: "weep", who: "For women", name: "Women Economic Empowerment Program (WEEP)", photo: "mother", alt: "A smiling mother carrying her young daughter on her back",
     body: [
       "WEEP helps women in Northern Uganda start small businesses that bring in an income.",
       "Women in the program take the adult literacy class, learn how to run a business, and receive start-up capital.",
     ],
   },
   {
-    id: "discipleship", name: "Gospel Discipleship Program", photo: null,
+    id: "discipleship", who: "For church leaders", name: "Gospel Discipleship Program", photo: null,
     body: [
       "We train and equip pastors and church leaders across Uganda. The training is practical and fitted to the places where they serve.",
     ],
@@ -136,6 +149,26 @@ export const partners = [
   { name: "Be A Number, International", where: "Marshall, Michigan, USA", href: "https://www.beanumber.org" },
   { name: "Hope Center Covenant Church Uganda", where: "Uganda", href: null },
   { name: "Marshall Rotary Club", where: "Marshall, Michigan, USA", href: null },
+];
+
+// The row of photographs on the front page. Captions say only what the picture shows.
+export const strip = [
+  { photo: "assembly", cap: "Morning assembly at Hope Bridge School", alt: "Learners and teachers at morning assembly outside the classroom block" },
+  { photo: "nursery", cap: "The nursery class at its desks", alt: "Young children at red desks in a blue classroom while a teacher leans over one of them" },
+  { photo: "classroom", cap: "A primary class with its teacher", alt: "A teacher stands among learners seated at wooden desks in a blue classroom" },
+  { photo: "outreach", cap: "Measles and rubella vaccination day", alt: "A health worker vaccinating young children outdoors, with the school buildings behind" },
+  { photo: "sewing", cap: "The tailoring classroom", alt: "Women at sewing machines in a classroom with yellow painted walls" },
+  { photo: "literacy-class", cap: "The adult literacy class", alt: "Women seated at small wooden desks, writing in exercise books" },
+  { photo: "band", cap: "Graduation day, November 27, 2026", alt: "Children in graduation gowns and caps walk past a brass band" },
+  { photo: "children", cap: "Friends outside a family home", alt: "Four young children with their arms around each other outside a thatched home" },
+];
+
+// The years on the About page. 2006 and 2016 are public history, the rest is YDO's own.
+export const timeline = [
+  { year: "2006", text: "The war in Northern Uganda ends after about twenty years. Families begin to leave the displacement camps and go home." },
+  { year: "2012", text: "YDO registers with Gulu District Community Development Services, number CDR/4980." }, // OLD
+  { year: "2016", text: "Omoro District is created out of Gulu District. Our office stays in Gulu." },
+  { year: "2026", text: "Hope Bridge School reaches 90 learners and holds its first graduation. The adult literacy class opens in December." }, // NL, FB
 ];
 
 export const values = ["Service", "Teamwork", "Diversity", "Compassion", "Responsibility", "Innovation"]; // OLD /about
@@ -180,7 +213,7 @@ export const news = [
 
 // Things only YDO can settle. Each prints on /before-launch, written to Simon.
 export const confirm = [
-  { id: "learners", q: "How many learners does Hope Bridge School have today?", why: "The site says 90, from your September newsletter. A Facebook post from the first week of term said 70." },
+  { id: "opened", q: "When did Hope Bridge School, the medical center and the vocational centre each open?", why: "The About page has a timeline that jumps from 2012 to 2026. The opening years belong on it." },
   { id: "campus", q: "Is the whole campus in Yito Duny Village?", why: "The site says the school, the medical center and the vocational centre are in Yito Duny Village, Omoro District. We took the village name from the adult literacy post." },
   { id: "vaccinated", q: "How many children were vaccinated, and on what date?", why: "Your newsletter left both blank, so the site gives neither." },
   { id: "medical", q: "What does the medical center treat, who works there, and when is it open?", why: "The site has two sentences about it. People looking for care, and people thinking of giving, will want more." },
@@ -191,7 +224,6 @@ export const confirm = [
   { id: "registration", q: "Is YDO also registered with the national NGO Bureau?", why: "The site gives the Gulu District registration, CDR/4980 from December 2012. If there is a newer number, it belongs beside it." },
   { id: "inbox", q: "Which email address should the site send people to?", why: "It lists info@theyouth.world and scholarship.uganda@gmail.com. Tell us which one you read every day." },
   { id: "whatsapp", q: "Is +256 777 325490 on WhatsApp?", why: "If it is, the site can carry a WhatsApp button, which is how most visitors in Uganda will want to reach you." },
-  { id: "usphone", q: "Whose number is (269) 274-3203?", why: "Your current site lists it as a contact. It is a Michigan number, so we left it off until we know." },
   { id: "logo", q: "Can you send the original logo files for YDO and Hope Bridge School?", why: "The ones on the site were lifted from the newsletter and are small." },
   { id: "photos", q: "Can you send more photographs?", why: "We need the inside of the medical center, the teachers, and the vocational students with their work. Photographs taken with the phone held sideways work best." },
 ];

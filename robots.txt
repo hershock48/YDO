@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /before-launch
+Disallow: /og-card
+
+Sitemap: https://www.theyouth.world/sitemap.xml

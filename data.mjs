@@ -40,6 +40,9 @@ export const ban = {
   where: "Marshall, Michigan",
   status: "a registered 501(c)(3) charity in the United States",
   founder: "Kevin Hershock", founded: 2010, firstVisit: 2011, // BAN /founder
+  // The Christmas fund. Kevin, 2026-12-23: every child gets clothes and shoes, and the fund is
+  // open now. The site stops printing this the day after `until`, at the next build.
+  christmas: { url: "https://www.beanumber.org/christmas", until: "2026-12-31", untilLabel: "December 31" },
 };
 
 // The numbers on the front page. Each carries its date, because they move.
@@ -83,9 +86,10 @@ export const campus = [
     id: "school", name: "Hope Bridge School", kind: "Nursery and primary",
     photo: "assembly", alt: "Learners and teachers at morning assembly outside the Hope Bridge School classroom block",
     short: "A nursery and primary school for children in Omoro District. It ended September 2026 with 90 learners.",
-    facts: ["90 learners", "Nursery and primary classes", "Meals at school", "First graduation: November 27, 2026"],
+    facts: ["90 learners", "Built for 380", "Nursery and primary classes", "Meals at school", "First graduation: November 27, 2026"],
     body: [
       "Hope Bridge Nursery and Primary School closed Term II of 2026 with 65 learners. Term III opened on September 14, 25 more children joined, and enrollment reached 90.", // NL
+      "The school is built to hold 380 learners, so there is room to grow.", // Kevin, 2026-12-23: 380 is the capacity
       "Teachers check each child's progress through the term and give extra help where a child has fallen behind. Learners get meals at school and medical help when they need it.", // NL
       "Lessons come with spiritual mentorship and character formation. The school's motto is \"Learning in Christ, Living with Purpose.\"", // NL
       "On November 27, 2026, the school held its first graduation. The top class, the last year of nursery, finished and starts Primary 1 in the new year.", // FB, BAN post 2026-11-30
@@ -106,10 +110,11 @@ export const campus = [
   {
     id: "vocational", name: "Hope Bridge Vocational Training Centre", kind: "Skills for work",
     photo: "sewing", alt: "Women at sewing machines in the tailoring classroom, its yellow walls painted with murals",
-    short: "A tailoring classroom where women learn a trade they can earn from.",
-    facts: ["Tailoring", "68 adults trained in 2025", "Home of the adult literacy class"],
+    short: "Tailoring and construction training, so that adults can earn a living from a trade.",
+    facts: ["Tailoring", "Construction", "68 adults trained in 2025", "Home of the adult literacy class"],
     body: [
-      "The Vocational Training Centre teaches tailoring in a classroom with its own sewing machines.", // BAN photographs; the course list is on the confirm list
+      "The Vocational Training Centre has taught tailoring and construction. The tailoring classroom has its own sewing machines.", // Kevin, 2026-12-23
+      "We hope to add more trades in the future.", // Kevin, 2026-12-23
       "In 2025, 68 adults completed vocational and construction training.", // BAN /founder
       "The same building hosts the adult literacy class.", // FB 2026-12-04
     ],
@@ -247,7 +252,6 @@ export const confirm = [
   { id: "campus", q: "Is the whole campus in Yito Duny Village?", why: "The site says the school, the medical center and the vocational centre are in Yito Duny Village, Omoro District. We took the village name from the adult literacy post." },
   { id: "vaccinated", q: "How many children were vaccinated, and on what date?", why: "Your newsletter left both blank, so the site gives neither." },
   { id: "medical", q: "What does the medical center treat, who works there, and when is it open?", why: "The site has two sentences about it. People looking for care, and people thinking of giving, will want more." },
-  { id: "courses", q: "Which trades does the Vocational Training Centre teach?", why: "The site says tailoring only, because that is what the photographs show." },
   { id: "programs", q: "Are GAIN, WEEP, child sponsorship and the Gospel Discipleship Program all running now?", why: "They are described the way your current site describes them. Tell us if any has changed or stopped." },
   { id: "partners", q: "How should we describe Hope Center Covenant Church Uganda and Marshall Rotary Club?", why: "Both are named in your posts. The site lists them as friends of YDO and says nothing more." },
   { id: "team", q: "How many staff and volunteers work with YDO, and who sits on the board?", why: "The site names you and nobody else. Names of a board and a head teacher help a funder trust what they read." },

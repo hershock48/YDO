@@ -85,7 +85,7 @@ read it closely.
 
 ### What is not confirmed
 
-Fifteen questions print on `/before-launch`, written to Simon. The footer of every page
+Fourteen questions print on `/before-launch`, written to Simon. The footer of every page
 counts them and links there. Take the footer line and that page down once he has answered.
 
 Kevin settled two on 2026-12-22: enrollment is 90, and (269) 274-3203 on the old site is his
@@ -205,8 +205,14 @@ set `MSYS_NO_PATHCONV=1` or the home route becomes `C:/Program Files/Git/`.
 - **Be A Number's figures are used and marked.** Six acres, 30 staff and volunteers, more
   than 700 patients in 2025 and 68 adults trained in 2025 come from beanumber.org/founder,
   not from YDO. The Hope Bridge page says so under the figures, `data.mjs` tags each one
-  `BAN`, and `/before-launch` asks Simon to confirm them. Other figures on that page
-  (a school built for 380, 60 women in training, a visitors' lodge) are left off until he does.
+  `BAN`, and `/before-launch` asks Simon to confirm them. Kevin confirmed on
+  2026-12-23 that 380 is the school's capacity, so that is on the site too. Two other claims
+  on that page (60 women in training, a visitors' lodge) are left off until Simon confirms them.
+- **Trades.** Kevin, 2026-12-23: the Vocational Training Centre has offered tailoring and
+  construction, and hopes to add more.
+- **The Christmas fund has an end date.** `ban.christmas.until` in `data.mjs` is
+  2026-12-31. A build after that date drops the Christmas lines from the front page and the
+  partner page, so run `node build.mjs` in January.
 - **The partner page tells how Be A Number works with YDO**, with Kevin's photograph, the
   numbered shirts and this year's Christmas gift. No amounts.
 - **Buttons that leave the site carry an arrow**, so nobody is surprised to land on

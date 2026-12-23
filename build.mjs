@@ -29,6 +29,7 @@ const tel = "tel:" + site.phone.replace(/[^\d+]/g, "");
 const mail = (subject, to = site.emails[0]) => `mailto:${to}?subject=${encodeURIComponent(subject)}`;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const fmtDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+const XMAS = ban.christmas && new Date().toISOString().slice(0, 10) <= ban.christmas.until; // off after the fund closes
 const YEAR = new Date().getFullYear(); // printed at build time; run the build again in January
 
 // One photograph. Every <img> states its size, so nothing jumps while the page loads.
@@ -220,6 +221,7 @@ ${strip.map((x, i) => "    " + stripFig(x, i, "(min-width:560px) 430px, 78vw", t
   <div class="give-in"><p class="k">Friends of YDO</p><h2>We do not do this alone.</h2>
     <p class="lead">People in the United States can give to this work through ${esc(ban.name)}, ${esc(ban.status)}, based in ${esc(ban.where)}.</p>
     <div class="row"><a class="btn" href="${ban.give}" rel="noopener">Give through ${esc(ban.short)}</a><a class="btn ghost" href="/partner">What the campus needs</a></div>
+    ${XMAS ? `<p class="xmas"><b>Christmas at Hope Bridge.</b> Every child at the school is getting new clothes and shoes. <a href="${ban.christmas.url}" rel="noopener">The Christmas fund</a> is open until ${ban.christmas.untilLabel}.</p>` : ""}
     ${partnerList()}</div>
   ${img("partner", "Kevin Hershock of Be A Number hands a wrapped gift to a woman outside the tailoring classroom while other women look on")}
 </div></div></section>
@@ -306,7 +308,7 @@ ${pageHero("Since " + site.since, "About YDO", "We are a community organization 
   ${img("simon", "Simon Peter Wilobo, founder of YDO, standing among granite boulders in Northern Uganda", { cls: "tall" })}
   <div><p class="k">${esc(site.founder.role)}</p><h2>${esc(site.founder.name)}</h2>
     <p>Simon Peter Wilobo founded YDO and leads it. He is Acholi and grew up in Northern Uganda during the war. He has long worked in community service and child sponsorship.</p>
-    <p>Today he leads a team of 30 local staff and volunteers.</p>
+    <p>Today he leads a team of 30 local staff and volunteers. He and his wife are studying at Bible college together while they run YDO.</p>
     <p>You can reach him through the office on <a href="${tel}">${site.phone}</a>.</p></div>
 </div></section>
 
@@ -343,8 +345,8 @@ ${pageHero("Before the 2027 school year", "Partner with us", "Hope Bridge is gro
   <div><p class="k">Our partner in the United States</p><h2>How ${esc(ban.short)} works with us</h2>
     <p>${esc(ban.founder)} started ${esc(ban.short)} in Michigan in ${ban.founded} and first came to Northern Uganda in ${ban.firstVisit}. ${esc(ban.short)} raises support in the United States. Our team in ${esc(site.campus.district)} plans and runs the work.</p>
     <p>Every ${esc(ban.short)} shirt carries a number, and every number belongs to a child at Hope Bridge. The person who wears the shirt enters the number at beanumber.org and meets that child.</p>
-    <p>This Christmas their supporters are giving every child at the school new clothes and shoes.</p>
-    <p><a class="btn" href="${ban.url}" rel="noopener">Visit beanumber.org</a></p></div>
+    ${XMAS ? `<p>This Christmas their supporters are giving every child at the school new clothes and shoes. The Christmas fund is open until ${ban.christmas.untilLabel}.</p>` : ""}
+    <div class="row after">${XMAS ? `<a class="btn" href="${ban.christmas.url}" rel="noopener">Give to the Christmas fund</a>` : ""}<a class="btn${XMAS ? " ghost" : ""}" href="${ban.url}" rel="noopener">Visit beanumber.org</a></div></div>
 </div></section>
 
 <section class="sec raised" id="partners"><div class="wrap split flip">

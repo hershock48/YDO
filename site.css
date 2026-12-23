@@ -438,3 +438,5 @@ nav.main a[aria-current]:not(.btn){box-shadow:inset 0 -2px 0 var(--gold);border-
 .band4 dt{font:600 clamp(2.7rem,5vw,3.5rem)/.9 var(--serif);letter-spacing:-.01em;color:var(--gold);font-variant-numeric:lining-nums}
 .band4 dd{margin-top:10px;font-size:.93rem;line-height:1.35;color:var(--head)}
 .band4 dd span{display:block;color:var(--mute);font-size:.82rem;margin-top:3px}
+.xmas{margin-top:22px;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(227,171,69,.08);border-radius:0 10px 10px 0;font-size:.98rem;color:var(--body)}
+.xmas b{color:var(--head)}

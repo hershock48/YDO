@@ -15,7 +15,10 @@ Plain HTML and one stylesheet. No framework and no install step. The phone menu 
 closes the open phone menu when Escape is pressed, and it runs the motion: blocks rise in
 as they scroll into view, the figures count up, and the enrollment bars grow. Kevin asked
 for both on 2026-12-23. With JavaScript off, or for a visitor whose device asks for less
-motion, nothing is hidden and every number reads as written.
+motion, nothing is hidden and every number reads as written. While a figure counts, the
+number in the page's text does not change: the stylesheet draws the count over it. An
+earlier version rewrote the text itself, and a slow or background tab could then show a
+wrong figure for a few seconds.
 
 Headlines, numbers and quotations are set in Cormorant Garamond. Everything else is Inter.
 Both are open-license fonts served from `assets/fonts`.
@@ -144,14 +147,21 @@ has a navy shade behind its words (72% to 96% opaque) and was looked at on a des
 
 ## Traps
 
-**Two sites on one name.** On 2026-12-22 the bare address `theyouth.world` served a different
-site from `www.theyouth.world`. The bare address is a single-page app on someone else's
-Vercel deployment, last changed on 2026-12-21, with template figures on it ("50K+ Lives
-Impacted"). The `www` address is this repository's Vercel project. Launching this site means
-pointing the bare address at this project as well, and that is a DNS change for whoever
-holds the domain.
+**The address is `www.ydo-ug.com`.** Kevin bought `ydo-ug.com` through Vercel on
+2026-12-23 and made it the main address. The bare `ydo-ug.com` forwards to `www` in the
+Vercel project's domain settings. `www.theyouth.world`, the address until then, forwards to
+`www.ydo-ug.com` by the first redirect in `vercel.json`.
 
-**Merging to `main` deploys to `www.theyouth.world`.** The Vercel project `ydo` builds
+**The old domain is running out.** `theyouth.world` is registered at WordPress.com
+(Automattic) and its registration ends on 2026-12-29. Kevin does not plan to keep paying
+for it. Once it lapses, the forward from `www.theyouth.world` stops and that redirect line
+can come out. The bare `theyouth.world` never pointed here: it is held by another Vercel
+account and serves an older single-page build with template figures on it.
+
+**No mailbox at the old domain.** Mail to `info@theyouth.world` bounced on 2026-12-23, so
+the site lists only the Gmail address.
+
+**Merging to `main` deploys to `www.ydo-ug.com`.** The Vercel project `ydo` builds
 production from `main`. Nothing goes to `main` without Kevin.
 
 **The Vercel project still has the Next.js preset.** `vercel.json` overrides it with
@@ -274,9 +284,8 @@ From `glaze/launch.md`. Ticked boxes were measured. Unticked boxes are still ope
 ### Search and sharing
 
 - [x] Every route has its own title and meta description.
-- [ ] `og:image` resolves on the live address. It points at `www.theyouth.world/assets/og.jpg`,
-      which exists only after this is merged.
-- [x] Canonical URL points at `www.theyouth.world`.
+- [x] `og:image` resolves on the live address, `www.ydo-ug.com/assets/og.jpg`.
+- [x] Canonical URL points at `www.ydo-ug.com`.
 - [x] Organization structured data (type NGO) on the home page.
 - [x] `sitemap.xml` and `robots.txt` present. `.vercel.app` hosts send `noindex`.
 - [ ] Favicon set. PNG icons at 32, 96 and 180 are linked from every page. There is no

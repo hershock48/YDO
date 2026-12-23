@@ -18,12 +18,12 @@ export const site = {
   short: "YDO Uganda",
   // www is the host attached to this Vercel project. The bare address is a different
   // deployment (see README, "Two sites on one name").
-  home: "https://www.theyouth.world",
+  home: "https://www.ydo-ug.com", // Kevin bought ydo-ug.com on 2026-12-23 and made it the main address. www.theyouth.world forwards here (vercel.json).
   tagline: "Saving children, fostering a mother's independence.", // the line on the logo
   since: 2012,
   registration: { body: "Gulu District Community Development Services", number: "CDR/4980", date: "December 2012" }, // OLD
   phone: "+256 777 325490", // FB and OLD
-  emails: ["info@theyouth.world", "scholarship.uganda@gmail.com"], // OLD; second one also on FB
+  emails: ["scholarship.uganda@gmail.com"], // OLD and FB. info@theyouth.world is left off: mail Kevin sent to it on 2026-12-23 bounced (550, address not found).
   office: { line1: "Moroto Road", line2: "P.O. Box 362856", city: "Gulu", country: "Uganda" }, // FB
   campus: { village: "Yito Duny Village", district: "Omoro District", region: "Northern Uganda" }, // FB, 2026-12-01
   // BAN /founder: "an international lodge for visiting sponsors and university cohorts". Kevin had it added 2026-12-23.
@@ -213,7 +213,7 @@ export const faq = [
   ["Where does a gift made through Be A Number go?", "Be A Number sends support to YDO for the school, the medical center and the training centre at Hope Bridge. Our team in Omoro District plans and runs the work."],
   ["Is my gift tax-deductible?", "Be A Number is a registered 501(c)(3) charity in the United States, and it emails a receipt for each gift made on its website. Ask your own tax adviser how that applies to you."],
   ["How does sponsoring a child work?", "Sponsorship covers a child's schooling and medical care. You and the child write to each other, and you are welcome to visit. It is arranged through Be A Number."],
-  ["Can I pay for one thing on the list, such as the well?", "Yes. Write to info@theyouth.world first, so that we can tell you what it would take and agree on how the gift is used."],
+  ["Can I pay for one thing on the list, such as the well?", "Yes. Write to scholarship.uganda@gmail.com first, so that we can tell you what it would take and agree on how the gift is used."],
   ["Can I visit Hope Bridge?", "Yes. The campus has a lodge for visitors. Write ahead so that we can meet you."],
 ];
 
@@ -269,7 +269,7 @@ export const confirm = [
   { id: "partners", q: "How should we describe Hope Center Covenant Church Uganda and Marshall Rotary Club?", why: "Both are named in your posts. The site lists them as friends of YDO and says nothing more." },
   { id: "team", q: "How many staff and volunteers work with YDO, and who sits on the board?", why: "The site names you and nobody else. Names of a board and a head teacher help a funder trust what they read." },
   { id: "registration", q: "Is YDO also registered with the national NGO Bureau?", why: "The site gives the Gulu District registration, CDR/4980 from December 2012. If there is a newer number, it belongs beside it." },
-  { id: "inbox", q: "Which email address should the site send people to?", why: "It lists info@theyouth.world and scholarship.uganda@gmail.com. Tell us which one you read every day." },
+  { id: "inbox", q: "Which email address should the site send people to?", why: "Mail sent to info@theyouth.world on December 23, 2026 came back as address not found, so the site lists only scholarship.uganda@gmail.com. Tell us whether you read that one every day, and whether you want info@theyouth.world set up." },
   { id: "whatsapp", q: "Is +256 777 325490 on WhatsApp?", why: "If it is, the site can carry a WhatsApp button, which is how most visitors in Uganda will want to reach you." },
   { id: "logo", q: "Can you send the original logo files for YDO and Hope Bridge School?", why: "The ones on the site were lifted from the newsletter and are small." },
   { id: "figures", q: "Are these figures right: six acres, 30 staff and volunteers, more than 700 patients in 2025, 68 adults trained in 2025, and 60 women in vocational training?", why: "They come from Be A Number's website, not from you. They are on the Hope Bridge page and the About page. Correct any that are off." },

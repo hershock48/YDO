@@ -55,7 +55,7 @@ for (const [w, h, name] of [[1280, 900, "desk"], [390, 844, "phone"]]) {
     const stops = route === "/" ? [0, 0.14, 0.3, 0.46, 0.62, 0.78, 0.94] : [0, 0.35, 0.7];
     for (let i = 0; i < stops.length; i++) {
       await page.evaluate((y) => window.scrollTo(0, y), Math.round(total * stops[i]));
-      await page.waitForTimeout(220);
+      await page.waitForTimeout(900); // blocks rise in over 0.7s, so wait for them to land
       await page.screenshot({ path: path.join(OUT, `${name}-${slug}-${i}.png`) });
     }
     // A photograph in the sideways strip loads only once it is scrolled to, so walk the strip and the page first.

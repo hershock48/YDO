@@ -44,13 +44,13 @@ export const ban = {
   founder: "Kevin Hershock", founded: 2010, firstVisit: 2011, // BAN /founder
   // The Christmas fund. Kevin, 2026-12-23: every child gets clothes and shoes, and the fund is
   // open now. The site stops printing this the day after `until`, at the next build.
-  christmas: { url: "https://www.beanumber.org/christmas", until: "2026-12-31", untilLabel: "December 31" },
+  christmas: { url: "https://www.beanumber.org/christmas", until: "2026-12-31", untilLabel: "December 31, 2026" },
 };
 
 // The numbers on the front page. Each carries its date, because they move.
 export const figures = [
   { n: "90", label: "learners at Hope Bridge School", when: "September 2026" }, // NL; Kevin confirmed 90 on 2026-12-22
-  { n: "1st", label: "graduation at the school", when: "November 27, 2026" }, // FB
+  { n: "380", label: "learners the school is built to hold", when: "" }, // Kevin, 2026-12-23
   { n: "20", label: "women in the adult literacy class", when: "December 2026" }, // FB 2026-12-11
   { n: "2012", label: "the year we registered in Gulu", when: "" }, // OLD
 ];
@@ -90,7 +90,7 @@ export const campus = [
     short: "A nursery and primary school for children in Omoro District. It ended September 2026 with 90 learners.",
     facts: ["90 learners", "Built for 380", "Nursery and primary classes", "Meals at school", "First graduation: November 27, 2026"],
     body: [
-      "Hope Bridge Nursery and Primary School closed Term II of 2026 with 65 learners. Term III opened on September 14, 25 more children joined, and enrollment reached 90.", // NL
+      "Hope Bridge Nursery and Primary School closed Term II of 2026 with 65 learners. Term III, the last term of the school year, opened on September 14, 25 more children joined, and enrollment reached 90.", // NL
       "The school is built to hold 380 learners, so there is room to grow.", // Kevin, 2026-12-23: 380 is the capacity
       "Teachers check each child's progress through the term and give extra help where a child has fallen behind. Learners get meals at school and medical help when they need it.", // NL
       "Lessons come with spiritual mentorship and character formation. The school's motto is \"Learning in Christ, Living with Purpose.\"", // NL
@@ -193,7 +193,7 @@ export const strip = [
   { photo: "outreach", cap: "Measles and rubella vaccination day", alt: "A health worker vaccinating young children outdoors, with the school buildings behind" },
   { photo: "sewing", cap: "The tailoring classroom", alt: "Women at sewing machines in a classroom with yellow painted walls" },
   { photo: "literacy-class", cap: "The adult literacy class", alt: "Women seated at small wooden desks, writing in exercise books" },
-  { photo: "band", cap: "Graduation day, November 27, 2026", alt: "Children in graduation gowns and caps walk past a brass band" },
+  { photo: "literacy-writing", cap: "Writing practice in the literacy class", alt: "A woman in a pink headscarf writes letters in an exercise book" },
   { photo: "children", cap: "Friends outside a family home", alt: "Four young children with their arms around each other outside a thatched home" },
 ];
 
@@ -205,6 +205,16 @@ export const timeline = [
   { year: "2016", text: "Omoro District is created out of Gulu District. Our office stays in Gulu." },
   { year: "2025", text: "The medical center treats more than 700 patients, and 68 adults finish vocational and construction training." }, // BAN /founder
   { year: "2026", text: "Hope Bridge School reaches 90 learners and holds its first graduation. The adult literacy class opens in December." }, // NL, FB
+];
+
+// Questions on the Give and partner page. Each answer uses only facts already on this site
+// or on beanumber.org. Kevin has not yet read the wording.
+export const faq = [
+  ["Where does a gift made through Be A Number go?", "Be A Number sends support to YDO for the school, the medical center and the training centre at Hope Bridge. Our team in Omoro District plans and runs the work."],
+  ["Is my gift tax-deductible?", "Be A Number is a registered 501(c)(3) charity in the United States, and it sends a receipt for every gift. Ask your own tax adviser how that applies to you."],
+  ["How does sponsoring a child work?", "Sponsorship covers a child's schooling and medical care. You and the child write to each other, and you are welcome to visit. It is arranged through Be A Number."],
+  ["Can I pay for one thing on the list, such as the well?", "Yes. Write to info@theyouth.world first, so that we can tell you what it would take and agree on how the gift is used."],
+  ["Can I visit Hope Bridge?", "Yes. The campus has a lodge for visitors. Write ahead so that we can meet you."],
 ];
 
 export const values = ["Service", "Teamwork", "Diversity", "Compassion", "Responsibility", "Innovation"]; // OLD /about
@@ -264,5 +274,7 @@ export const confirm = [
   { id: "logo", q: "Can you send the original logo files for YDO and Hope Bridge School?", why: "The ones on the site were lifted from the newsletter and are small." },
   { id: "figures", q: "Are these figures right: six acres, 30 staff and volunteers, more than 700 patients in 2025, 68 adults trained in 2025, and 60 women in vocational training?", why: "They come from Be A Number's website, not from you. They are on the Hope Bridge page and the About page. Correct any that are off." },
   { id: "worcester", q: "Should the University of Worcester be listed as a partner?", why: "Be A Number's site names it. The new site does not, because none of your own posts mention it." },
+  { id: "enroll", q: "How does a family enroll a child at Hope Bridge School?", why: "The site has one button for it and no details. Tell us the ages you take, what a family pays or brings, and when the terms start." },
+  { id: "spelling", q: "Is it Vocational Training Centre or Center?", why: "The site writes Medical Center and Training Centre, as your own posts do. Seen side by side it can look like a mistake." },
   { id: "photos", q: "Can you send more photographs?", why: "We need the inside of the medical center, the teachers, and the vocational students with their work. Photographs taken with the phone held sideways work best." },
 ];

@@ -85,7 +85,7 @@ read it closely.
 
 ### What is not confirmed
 
-Fourteen questions print on `/before-launch`, written to Simon. The footer of every page
+Sixteen questions print on `/before-launch`, written to Simon. The footer of every page
 counts them and links there. Take the footer line and that page down once he has answered.
 
 Kevin settled two on 2026-12-22: enrollment is 90, and (269) 274-3203 on the old site is his
@@ -215,6 +215,14 @@ set `MSYS_NO_PATHCONV=1` or the home route becomes `C:/Program Files/Git/`.
   partner page, so run `node build.mjs` in January.
 - **The partner page tells how Be A Number works with YDO**, with Kevin's photograph, the
   numbered shirts and this year's Christmas gift. No amounts.
+- **Usability pass, 2026-12-23.** The site was checked against Nielsen's ten heuristics.
+  What changed: the header button says Give; the page is "Give and partner" everywhere;
+  inside pages show "Home / page" above the title; a tap outside the open phone menu closes
+  it (the shade is a pseudo-element of the menu button, still no JavaScript); photographs
+  open at full size; every need has its own email link and the address is printed wherever
+  a button opens an email; films show their size; the partner page answers five donor
+  questions; the footer no longer shows the demo line (`/before-launch` is reached by its
+  address); inside pages no longer repeat the contact band above the footer.
 - **Buttons that leave the site carry an arrow**, so nobody is surprised to land on
   beanumber.org or Facebook.
 - **Hope Bridge first.** The old site led with a list of programs. Everything YDO has

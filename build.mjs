@@ -18,7 +18,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { site, ban, figures, campusFacts, films, enrollment, quote, campus, programs, needs, partners, strip, timeline, values, news, confirm } from "./data.mjs";
+import { site, ban, figures, campusFacts, films, enrollment, quote, campus, programs, needs, partners, strip, timeline, values, faq, news, confirm } from "./data.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const A = "/assets";
@@ -34,10 +34,10 @@ const YEAR = new Date().getFullYear(); // printed at build time; run the build a
 
 // One photograph. Every <img> states its size, so nothing jumps while the page loads.
 // Photographs with an 800px cut (tools/photos.mjs) offer it to phones through srcset.
-const img = (name, alt, { eager = false, cls = "", sizes = "(min-width:860px) 50vw, 100vw" } = {}) => {
+const img = (name, alt, { eager = false, cls = "", sizes = "(min-width:860px) 50vw, 100vw", zoom = true } = {}) => {
   const [w, h, small] = SIZES[name];
   const set = small ? ` srcset="${A}/${name}-${small}.jpg ${small}w, ${A}/${name}.jpg ${w}w" sizes="${sizes}"` : "";
-  return `<figure class="photo${cls ? " " + cls : ""}"><img src="${A}/${name}.jpg"${set} alt="${esc(alt)}" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></figure>`;
+  return `<figure class="photo${cls ? " " + cls : ""}">${zoom ? `<a class="zoom" href="${A}/${name}.jpg" aria-label="${esc(alt)}. Open the full photograph.">` : ""}<img src="${A}/${name}.jpg"${set} alt="${esc(alt)}" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>${zoom ? "</a>" : ""}</figure>`;
 };
 const paras = (list) => list.map((p) => `<p>${esc(p)}</p>`).join("");
 const arrow = `<span aria-hidden="true">&rarr;</span>`;
@@ -86,8 +86,8 @@ ${p === "/" ? `<script type="application/ld+json">${JSON.stringify(orgSchema)}</
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   ${logo}
-  <nav class="main" aria-label="Main">${links()}<a class="btn sm" href="/partner"${current === "/partner" ? ' aria-current="page"' : ""}>Partner with us</a></nav>
-  <div class="acts"><a class="btn sm" href="/partner"${current === "/partner" ? ' aria-current="page"' : ""}>Partner</a><details class="mnav"><summary><span class="o">Menu</span><span class="c">Close</span></summary><div class="sheet">${links()}<a class="btn" href="/partner">Partner with us</a><a class="btn ghost" href="${tel}">Call ${site.phone}</a></div></details></div>
+  <nav class="main" aria-label="Main">${links()}<a class="btn sm" href="/partner"${current === "/partner" ? ' aria-current="page"' : ""}>Give</a></nav>
+  <div class="acts"><a class="btn sm" href="/partner"${current === "/partner" ? ' aria-current="page"' : ""}>Give</a><details class="mnav"><summary><span class="o">Menu</span><span class="c">Close</span></summary><div class="sheet">${links()}<a class="btn" href="/partner">Give and partner</a><a class="btn ghost" href="${tel}">Call ${site.phone}</a></div></details></div>
 </div><div class="stripe" aria-hidden="true"></div></header>
 <main id="main">
 ${body}
@@ -96,11 +96,11 @@ ${body}
   <p class="line">${esc(site.tagline)}</p>
   <div class="grid">
     <div class="about"><img src="${A}/logo-ydo-160.webp" alt="${esc(site.name)} logo" width="160" height="160" loading="lazy"><p>A community organization in Northern Uganda, at work since ${site.since}.</p></div>
-    <div><b>The work</b><p><a href="/hope-bridge">Hope Bridge</a><br><a href="/programs">Programs</a><br><a href="/news">News</a><br><a href="/partner">Partner with us</a></p></div>
+    <div><b>The work</b><p><a href="/hope-bridge">Hope Bridge</a><br><a href="/programs">Programs</a><br><a href="/news">News</a><br><a href="/partner">Give and partner</a></p></div>
     <div><b>Reach us</b><p><a href="${tel}">${site.phone}</a><br>${site.emails.map((e) => `<a href="mailto:${e}">${e}</a>`).join("<br>")}<br><a href="${site.facebook}" rel="noopener">Facebook</a></p></div>
     <div><b>Find us</b><p>${esc(site.office.line1)}<br>${esc(site.office.line2)}, ${esc(site.office.city)}<br>${esc(site.office.country)}</p><p>Hope Bridge campus<br>${esc(site.campus.village)}<br>${esc(site.campus.district)}</p></div>
   </div>
-  <div class="legal"><span>&copy; ${YEAR} ${esc(site.name)}. Registered in Gulu District, ${site.registration.number}.</span><span>Demo build. <a href="/before-launch">${confirm.length} things to confirm before launch</a>. <a href="https://glazedweb.com" rel="noopener">Double Dipped by Glazed Web</a>.</span><span><a href="#main">Back to top</a></span></div>
+  <div class="legal"><span>&copy; ${YEAR} ${esc(site.name)}. Registered in Gulu District, ${site.registration.number}.</span><span><a href="https://glazedweb.com" rel="noopener">Double Dipped by Glazed Web</a></span><span><a href="#main">Back to top</a></span></div>
 </div></footer>
 </body></html>`;
 }
@@ -110,27 +110,28 @@ ${body}
 const srcset = (name, sizes) => { const [w, , small] = SIZES[name]; return small ? ` srcset="${A}/${name}-${small}.jpg ${small}w, ${A}/${name}.jpg ${w}w" sizes="${sizes}"` : ""; };
 const pageHero = (k, h, lead, { extra = "", pic = "", alt = "", actions = "" } = {}) => {
   const p = pic ? `<img class="ph-pic" src="${A}/${pic}.jpg"${srcset(pic, "(min-width:860px) 54vw, 100vw")} alt="${esc(alt)}" width="${SIZES[pic][0]}" height="${SIZES[pic][1]}" fetchpriority="high">` : "";
-  return `<section class="page-hero${pic ? " has-pic" : ""}">${p}<div class="wrap">${extra}<div><p class="k">${k}</p><h1>${h}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}${actions ? `<div class="row">${actions}</div>` : ""}</div></div></section>`;
+  return `<section class="page-hero${pic ? " has-pic" : ""}">${p}<div class="wrap">${extra}<div><p class="crumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>${h}</span></p><p class="k">${k}</p><h1>${h}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}${actions ? `<div class="row">${actions}</div>` : ""}</div></div></section>`;
 };
-const needsList = (list, cls = "") => `<ol class="needs${cls}">${list.map((n, i) => `<li><span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><h3>${esc(n.name)}</h3><p>${esc(n.why)}</p></li>`).join("")}</ol>`;
-const postCard = (n) => `<article class="post">${img(n.photo, "", { sizes: "(min-width:720px) 33vw, 100vw" })}<p class="date">${n.dateLabel || fmtDate(n.date)}</p><h3><a href="/news#${n.id}">${esc(n.title)}</a></h3><p class="ex">${esc(n.body[0])}</p></article>`;
+const needsList = (list, cls = "", ask = false) => `<ol class="needs${cls}">${list.map((n, i) => `<li><span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><h3>${esc(n.name)}</h3><p>${esc(n.why)}</p>${ask ? `<p><a class="more" href="${mail("Helping with: " + n.name)}">Email us about this<span class="vh">: ${esc(n.name)}</span> ${arrow}</a></p>` : ""}</li>`).join("")}</ol>`;
+const postCard = (n) => `<article class="post">${img(n.photo, "", { sizes: "(min-width:720px) 33vw, 100vw", zoom: false })}<p class="date">${n.dateLabel || fmtDate(n.date)}</p><h3><a href="/news#${n.id}">${esc(n.title)}</a></h3><p class="ex">${esc(n.body[0])}</p></article>`;
 const partnerList = () => `<ul class="plist">${partners.map((x) => `<li><b>${x.href ? `<a href="${x.href}" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}</b><span>${esc(x.where)}</span></li>`).join("")}</ul>`;
 const reach = () => `<section class="band"><div class="wrap band-in"><div><h2>Write, call or come and see.</h2><p>Call ${site.phone} or write to ${site.emails[0]}.</p></div><div class="row"><a class="btn" href="/contact">Contact us</a><a class="btn ghost" href="${site.facebook}" rel="noopener">Follow on Facebook</a></div></div></section>`;
 // One film. The film itself is not fetched until someone presses play. Its poster loads with
 // the page even when it is far down, and three of them slowed the front page's first picture
 // by half a second, so the front page carries one film and Hope Bridge carries the rest.
 // (A lazy image behind a see-through player does not work: Chrome paints an empty player gray.)
-const film = (k) => `<figure class="film"><div class="fb"><video controls preload="none" playsinline poster="${A}/film/${k}.jpg" width="640" height="360" aria-label="${esc(films[k].label)}"><source src="${A}/film/${k}.mp4" type="video/mp4"></video></div><figcaption>${esc(films[k].title)}<span>${films[k].len}</span></figcaption></figure>`;
+const filmMB = (k) => (fs.statSync(path.join(here, "assets/film", k + ".mp4")).size / 1048576).toFixed(1);
+const film = (k) => `<figure class="film"><div class="fb"><video controls preload="none" playsinline poster="${A}/film/${k}.jpg" width="640" height="360" aria-label="${esc(films[k].label)}"><source src="${A}/film/${k}.mp4" type="video/mp4"><a href="${A}/film/${k}.mp4">Download this film (${filmMB(k)} MB)</a></video></div><figcaption>${esc(films[k].title)}<span>${films[k].len}, ${filmMB(k)} MB</span></figcaption></figure>`;
 const NEXT = {
   hb: ["/hope-bridge", "Hope Bridge", "The school, the medical center and the training centre"],
   programs: ["/programs", "Programs", "Sponsorship, GAIN, WEEP and discipleship"],
   about: ["/about", "About YDO", "Our vision, our founder and where we work"],
-  partner: ["/partner", "Partner with us", "What the campus needs before the 2027 school year"],
+  partner: ["/partner", "Give and partner", "What the campus needs before the 2027 school year"],
   news: ["/news", "News", "What has happened lately at Hope Bridge"],
   contact: ["/contact", "Contact", "Call, write or find us on Facebook"],
 };
 const onward = (...keys) => `<nav class="onward" aria-label="Keep reading"><div class="wrap"><p class="k">Keep reading</p><div class="on-grid">${keys.map((k) => { const [h, t, d] = NEXT[k]; return `<a href="${h}"><b>${t}</b><span>${d}</span><i aria-hidden="true">&rarr;</i></a>`; }).join("")}</div></div></nav>`;
-const stripFig = (x, i, sizes, count) => `<figure><img src="${A}/${x.photo}.jpg"${srcset(x.photo, sizes)} alt="${esc(x.alt)}" width="${SIZES[x.photo][0]}" height="${SIZES[x.photo][1]}" loading="lazy" decoding="async"><figcaption>${count ? `<span class="n">${i + 1}/${strip.length}</span>` : ""}${esc(x.cap)}</figcaption></figure>`;
+const stripFig = (x, i, sizes, count) => `<figure><a class="zoom" href="${A}/${x.photo}.jpg" aria-label="${esc(x.alt)}. Open the full photograph."><img src="${A}/${x.photo}.jpg"${srcset(x.photo, sizes)} alt="${esc(x.alt)}" width="${SIZES[x.photo][0]}" height="${SIZES[x.photo][1]}" loading="lazy" decoding="async"></a><figcaption>${count ? `<span class="n">${i + 1}/${strip.length}</span>` : ""}${esc(x.cap)}</figcaption></figure>`;
 // One part of the campus as a picture tile. The whole tile is the link.
 const tile = (c) => `<article class="tile"><img src="${A}/${c.photo}.jpg"${srcset(c.photo, "(min-width:680px) 50vw, 100vw")} alt="" width="${SIZES[c.photo][0]}" height="${SIZES[c.photo][1]}" loading="lazy" decoding="async"><span class="go" aria-hidden="true">&rarr;</span><div class="tile-in"><p class="k">${esc(c.kind)}</p><h3><a href="/hope-bridge#${c.id}">${esc(c.name)}</a></h3><p>${esc(c.short)}</p></div></article>`;
 const top = Math.max(...enrollment.map((e) => e.n));
@@ -147,7 +148,7 @@ const home = () => `
       <p class="k">${esc(site.campus.district)}, ${esc(site.campus.region)}</p>
       <h1>Rebuilding a community after war, starting with <em>its children and their mothers.</em></h1>
       <p class="lead">${esc(site.name)} runs Hope Bridge School, a medical center and a vocational training centre in ${esc(site.campus.district)}. We have been doing this work since ${site.since}.</p>
-      <div class="row"><a class="btn" href="/hope-bridge">See Hope Bridge</a><a class="btn ghost" href="/partner">How you can help</a></div>
+      <div class="row"><a class="btn" href="/hope-bridge">See Hope Bridge</a><a class="btn ghost" href="/partner">What the campus needs</a></div>
     </div>
     <dl class="stats">
 ${figures.map((f) => `      <div><dt>${esc(f.n)}</dt><dd>${esc(f.label)}${f.when ? `<span>${esc(f.when)}</span>` : ""}</dd></div>`).join("\n")}
@@ -155,7 +156,9 @@ ${figures.map((f) => `      <div><dt>${esc(f.n)}</dt><dd>${esc(f.label)}${f.when
   </div>
 </section>
 
-<section class="sec"><div class="wrap">
+<nav class="jump flat" aria-label="On this page"><div class="wrap"><a href="#campus">The campus</a><a href="#graduation">Graduation</a><a href="#needs">What we need</a><a href="#pictures">Pictures</a><a href="#news">News</a><a href="#give">Give</a></div></nav>
+
+<section class="sec" id="campus"><div class="wrap">
   <div class="head"><p class="k">The campus</p><h2>Hope Bridge</h2><p class="lead">Most of our work happens on one campus. Children go to school here, families come for medical care, and adults learn a trade or learn to read.</p></div>
   <div class="bento">
 ${campus.map((c) => "    " + tile(c)).join("\n")}
@@ -172,7 +175,7 @@ ${enrollment.map((e) => `      <div class="bar${e.n === top ? " hi" : ""}"><span
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap split">
+<section class="sec" id="graduation"><div class="wrap split">
   <div class="mosaic">
     ${img("graduates", "Children in black graduation gowns and caps walk along a red dirt road with their teachers")}
     ${img("blackboard", "A child in a graduation gown writes on a blackboard that reads: I am in top class. My school is Hope Bridge", { sizes: "(min-width:860px) 25vw, 50vw" })}
@@ -193,15 +196,15 @@ ${enrollment.map((e) => `      <div class="bar${e.n === top ? " hi" : ""}"><span
     <p><a class="more" href="/programs">All four programs ${arrow}</a></p></div>
 </div></section>
 
-<section class="sec paper"><div class="wrap split start">
+<section class="sec paper" id="needs"><div class="wrap split start">
   <div><p class="k">Before the 2027 school year</p><h2>What Hope Bridge needs next</h2>
     <p class="lead">Enrollment grew by more than a third in one term, and the campus has to grow with it.</p>
     ${needsList(needs.slice(0, 4))}
-    <p><a class="btn" href="/partner">See the full list and how to help</a></p></div>
+    <p><a class="btn" href="/partner">See the full list</a></p></div>
   ${img("water", "A visitor from Be A Number carries two yellow jerrycans of water along a footpath, with two young girls walking beside him", { cls: "tall" })}
 </div></section>
 
-<section class="sec">
+<section class="sec" id="pictures">
   <div class="wrap"><div class="head"><p class="k">In pictures</p><h2>Life at Hope Bridge</h2><p class="hint">Swipe sideways to see all ${strip.length} photographs.</p></div>
     <div class="pgrid">
 ${strip.map((x, i) => "      " + stripFig(x, i, "25vw", false)).join("\n")}
@@ -211,13 +214,13 @@ ${strip.map((x, i) => "    " + stripFig(x, i, "(min-width:560px) 430px, 78vw", t
   </div>
 </section>
 
-<section class="sec raised"><div class="wrap">
+<section class="sec raised" id="news"><div class="wrap">
   <div class="head"><p class="k">News</p><h2>Lately at Hope Bridge</h2></div>
   <div class="posts">${news.slice(0, 3).map(postCard).join("")}</div>
   <p class="after"><a class="more" href="/news">All news ${arrow}</a></p>
 </div></section>
 
-<section class="sec"><div class="wrap"><div class="give">
+<section class="sec" id="give"><div class="wrap"><div class="give">
   <div class="give-in"><p class="k">Friends of YDO</p><h2>We do not do this alone.</h2>
     <p class="lead">People in the United States can give to this work through ${esc(ban.name)}, ${esc(ban.status)}, based in ${esc(ban.where)}.</p>
     <div class="row"><a class="btn" href="${ban.give}" rel="noopener">Give through ${esc(ban.short)}</a><a class="btn ghost" href="/partner">What the campus needs</a></div>
@@ -242,7 +245,7 @@ ${campus.map((c, i) => `
 </div>${c.id === "school" ? `
 <div class="wrap"><div class="gallery">
   ${img("nursery", "Young children at red desks in a blue classroom while a teacher leans over one of them", { sizes: "(min-width:720px) 33vw, 100vw" })}
-  ${img("blackboard", "A child in a graduation gown writes on a blackboard that reads: I am in top class. My school is Hope Bridge", { sizes: "(min-width:720px) 33vw, 100vw" })}
+  ${img("band", "Children in graduation gowns and caps walk past a brass band at Hope Bridge School", { sizes: "(min-width:720px) 33vw, 100vw" })}
   ${img("classroom", "A teacher stands among learners seated at wooden desks in a blue classroom", { sizes: "(min-width:720px) 33vw, 100vw" })}
 </div>
 <div class="films">
@@ -260,10 +263,9 @@ ${campus.map((c, i) => `
   <p class="k">Why they sit together</p><h2>One campus on purpose</h2>
   <p class="lead">A healthy child learns better. A mother who can read and earn is better able to keep her child in school. That is why the classrooms, the medical center and the training centre share one piece of ground.</p>
   <p>${esc(site.lodge)} <a href="/partner#help">Plan a visit</a>.</p>
-  <p><a class="btn" href="/partner">What the campus needs next</a></p>
+  <p><a class="btn" href="/partner">What the campus needs</a></p>
 </div></section>
-${onward("programs", "news")}
-${reach()}`;
+${onward("programs", "news")}`;
 
 // ------------------------------------------------------------------ programs
 const programsPage = () => `
@@ -279,8 +281,7 @@ ${programs.map((g, i) => `
   <p class="lead">Hope Bridge School, Hope Bridge Medical Center, the Vocational Training Centre and the adult literacy class have their own page.</p>
   <p><a class="btn" href="/hope-bridge">See Hope Bridge</a></p>
 </div></section>
-${onward("about", "partner")}
-${reach()}`;
+${onward("about", "partner")}`;
 
 // ------------------------------------------------------------------ about
 const about = () => `
@@ -319,16 +320,16 @@ ${pageHero("Since " + site.since, "About YDO", "We are a community organization 
   <div><p class="k">What we hold to</p><h2>Our values</h2>
     <ul class="values">${values.map((v) => `<li>${v}</li>`).join("")}</ul></div>
 </div></section>
-${onward("hb", "partner")}
-${reach()}`;
+${onward("hb", "partner")}`;
 
 // ------------------------------------------------------------------ partner
 const partner = () => `
-${pageHero("Before the 2027 school year", "Partner with us", "Hope Bridge is growing faster than its buildings. This is what the campus needs, and how you can help.", { pic: "partner", alt: "Kevin Hershock of Be A Number hands a wrapped gift to a woman outside the tailoring classroom while other women look on", actions: `<a class="btn" href="${ban.give}" rel="noopener">Give through ${esc(ban.short)}</a><a class="btn ghost" href="#help">Ways to help</a>` })}
+${pageHero("Before the 2027 school year", "Give and partner", "Hope Bridge is growing faster than its buildings. This is what the campus needs, and how you can help.", { pic: "partner", alt: "Kevin Hershock of Be A Number hands a wrapped gift to a woman outside the tailoring classroom while other women look on", actions: `<a class="btn" href="${ban.give}" rel="noopener">Give through ${esc(ban.short)}</a><a class="btn ghost" href="#help">Ways to help</a>` })}
 
 <section class="sec"><div class="wrap">
   <div class="head"><p class="k">The list</p><h2>What the campus needs</h2><p class="lead">Enrollment went from 65 to 90 in one term. These six things come first.</p></div>
-  ${needsList(needs, " six")}
+  ${needsList(needs, " six", true)}
+  <p class="src">Each link opens an email with the need named in it. If nothing opens, write to ${site.emails[0]}.</p>
 </div></section>
 
 <section class="sec raised" id="help"><div class="wrap">
@@ -336,8 +337,8 @@ ${pageHero("Before the 2027 school year", "Partner with us", "Hope Bridge is gro
   <div class="ways">
     <article class="first"><h3>Give from the United States</h3><p>${esc(ban.name)} is ${esc(ban.status)}. Gifts made there support the work at Hope Bridge.</p><p><a class="btn" href="${ban.give}" rel="noopener">Give through ${esc(ban.short)}</a></p></article>
     <article><h3>Sponsor a child</h3><p>Sponsorship covers a child's schooling and medical care. You and the child write to each other.</p><p><a class="btn ghost" href="/programs#sponsorship">How sponsorship works</a></p></article>
-    <article><h3>Take on a project</h3><p>A church, a club or a foundation can take on the well, a classroom block or the teachers' houses. Write to us and we will talk it through.</p><p><a class="btn ghost" href="${mail("Taking on a project at Hope Bridge")}">Email us about a project</a></p></article>
-    <article><h3>Visit</h3><p>Visitors are welcome at Hope Bridge. ${esc(site.lodge)} Write ahead so that we can meet you.</p><p><a class="btn ghost" href="${mail("Visiting Hope Bridge")}">Email us about a visit</a></p></article>
+    <article><h3>Take on a project</h3><p>A church, a club or a foundation can take on the well, a classroom block or the teachers' houses. Write to ${site.emails[0]} and we will talk it through.</p><p><a class="btn ghost" href="${mail("Taking on a project at Hope Bridge")}">Email us about a project</a></p></article>
+    <article><h3>Visit</h3><p>Visitors are welcome at Hope Bridge. ${esc(site.lodge)} Write ahead to ${site.emails[0]} so that we can meet you.</p><p><a class="btn ghost" href="${mail("Visiting Hope Bridge")}">Email us about a visit</a></p></article>
   </div>
 </div></section>
 
@@ -355,20 +356,22 @@ ${pageHero("Before the 2027 school year", "Partner with us", "Hope Bridge is gro
   <div><p class="k">Friends of YDO</p><h2>Who we work with</h2>
     ${partnerList()}</div>
 </div></section>
-${onward("hb", "news")}
-${reach()}`;
+<section class="sec" id="questions"><div class="wrap narrow">
+  <p class="k">Before you give</p><h2>Questions people ask</h2>
+  <div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+</div></section>
+${onward("hb", "news")}`;
 
 // ------------------------------------------------------------------ news
 const newsPage = () => `
-${pageHero("Updates", "News", "What has happened at Hope Bridge, newest first.", { pic: "blackboard", alt: "A child in a graduation gown writes on a blackboard at the Hope Bridge School graduation" })}
+${pageHero("Updates", "News", "What has happened at Hope Bridge, newest first.", { pic: "literacy-class", alt: "Women seated at small wooden desks, writing in exercise books during the adult literacy class" })}
 <section class="sec"><div class="wrap">
   <div class="feed">
 ${news.map((n) => `  <article class="entry" id="${n.id}">${img(n.photo, n.alt)}<div><p class="date">${n.dateLabel || fmtDate(n.date)}</p><h2>${esc(n.title)}</h2>${paras(n.body)}</div></article>`).join("\n")}
   </div>
   <p class="after"><a class="btn ghost" href="${site.facebook}" rel="noopener">More on our Facebook page</a></p>
 </div></section>
-${onward("hb", "partner")}
-${reach()}`;
+${onward("hb", "partner")}`;
 
 // ------------------------------------------------------------------ contact
 const contact = () => `
@@ -377,13 +380,13 @@ ${pageHero("Reach us", "Contact", "Call, write or find us on Facebook. We are gl
   <div class="reach">
     <article><p class="k">Phone</p><h2><a href="${tel}">${site.phone}</a></h2><p>Uganda is on East Africa Time, three hours ahead of GMT.</p></article>
     <article><p class="k">Email</p><h2 class="sm">${site.emails.map((e) => `<a href="mailto:${e}">${e}</a>`).join("<br>")}</h2></article>
-    <article><p class="k">Office</p><h2 class="sm">${esc(site.office.line1)}<br>${esc(site.office.line2)}<br>${esc(site.office.city)}, ${esc(site.office.country)}</h2></article>
+    <article><p class="k">Office</p><h2 class="sm">${esc(site.office.line1)}<br>${esc(site.office.line2)}<br>${esc(site.office.city)}, ${esc(site.office.country)}</h2><p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(site.office.line1 + ", " + site.office.city + ", " + site.office.country)}" rel="noopener">Directions to ${esc(site.office.line1)}</a></p></article>
     <article><p class="k">Hope Bridge campus</p><h2 class="sm">${esc(site.campus.village)}<br>${esc(site.campus.district)}<br>${esc(site.campus.region)}</h2></article>
   </div>
 </div></section>
 
 <section class="sec raised"><div class="wrap">
-  <div class="head"><p class="k">Write to us about</p><h2>What would you like to talk about?</h2><p class="lead">Each button opens an email to us with the subject filled in.</p></div>
+  <div class="head"><p class="k">Write to us about</p><h2>What would you like to talk about?</h2><p class="lead">Each button opens an email to us with the subject filled in. If nothing opens, write to ${site.emails[0]}.</p></div>
   <div class="row wraps">
     <a class="btn ghost" href="${mail("Sponsoring a child")}">Sponsoring a child</a>
     <a class="btn ghost" href="${mail("Taking on a project at Hope Bridge")}">Funding a project</a>
@@ -408,7 +411,7 @@ ${pageHero("For Simon", "Before this goes live", `Simon, this is the new site. E
 
 const notFound = () => `
 ${pageHero("Page not found", "That page is not here.", "It may have moved when the site was rebuilt.")}
-<section class="sec"><div class="wrap narrow"><div class="row wraps"><a class="btn" href="/">Front page</a><a class="btn ghost" href="/hope-bridge">Hope Bridge</a><a class="btn ghost" href="/partner">Partner with us</a><a class="btn ghost" href="/contact">Contact</a></div></div></section>`;
+<section class="sec"><div class="wrap narrow"><div class="row wraps"><a class="btn" href="/">Front page</a><a class="btn ghost" href="/hope-bridge">Hope Bridge</a><a class="btn ghost" href="/partner">Give and partner</a><a class="btn ghost" href="/contact">Contact</a></div></div></section>`;
 
 // The link card, rendered to assets/og.jpg by `tools/check.mjs --card`.
 const ogCard = () => `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><title>Link card</title><link rel="stylesheet" href="/site.css">
@@ -426,7 +429,7 @@ const pages = [
   { file: "hope-bridge.html", path: "/hope-bridge", current: "/hope-bridge", title: `Hope Bridge School, Medical Center and Training Centre | ${site.short}`, desc: `Hope Bridge is ${site.short}'s campus in ${site.campus.district}: a nursery and primary school with 90 learners, a medical center, a tailoring classroom and an adult literacy class.`, body: hopeBridge() },
   { file: "programs.html", path: "/programs", current: "/programs", title: `Programs: sponsorship, GAIN, WEEP and discipleship | ${site.short}`, desc: `Child sponsorship, the Girls Advocacy and Information Network, the Women Economic Empowerment Program and pastor training, run by ${site.short} in Northern Uganda.`, body: programsPage() },
   { file: "about.html", path: "/about", current: "/about", title: `About ${site.short}: vision, founder and registration`, desc: `${site.name} was registered in Gulu District in ${site.since}. Read our vision and mission, meet founder ${site.founder.name}, and see where we work.`, body: about() },
-  { file: "partner.html", path: "/partner", current: "/partner", title: `Partner with ${site.short}: what Hope Bridge needs for 2027`, desc: `Water, a classroom block, teachers' houses and more. See what the Hope Bridge campus needs before the 2027 school year and how to give, sponsor, fund a project or visit.`, body: partner() },
+  { file: "partner.html", path: "/partner", current: "/partner", title: `Give to ${site.short} or partner with us: what Hope Bridge needs for 2027`, desc: `Water, a classroom block, teachers' houses and more. See what the Hope Bridge campus needs before the 2027 school year and how to give, sponsor, fund a project or visit.`, body: partner() },
   { file: "news.html", path: "/news", current: "/news", title: `News from Hope Bridge | ${site.short}`, desc: `Updates from ${site.short}: the first graduation at Hope Bridge School, the new adult literacy class, enrollment reaching 90 and a vaccination day.`, body: newsPage() },
   { file: "contact.html", path: "/contact", current: "/contact", title: `Contact ${site.short} in Gulu and ${site.campus.district}`, desc: `Call ${site.phone}, email ${site.emails[0]}, or find ${site.short} on Facebook. Office on ${site.office.line1}, ${site.office.city}. Campus in ${site.campus.village}, ${site.campus.district}.`, body: contact() },
   { file: "before-launch.html", path: "/before-launch", current: "", noindex: true, title: `Before launch: ${confirm.length} things to confirm | ${site.short}`, desc: `The questions only YDO can answer before the new site goes live.`, body: beforeLaunch() },

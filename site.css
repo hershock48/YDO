@@ -492,3 +492,12 @@ main a[rel~="noopener"]:not(.btn):after,.foot a[rel~="noopener"]:after{content:"
 @keyframes grow{from{width:0}}
 @keyframes settle{from{transform:scale(1.06)}}
 @media print{.mo .rv{opacity:1!important;animation:none!important}}
+
+/* A figure counting up. The true number stays in the page as text, hidden for a second,
+   and the count is drawn over it from a counter, so the text is never a wrong number. */
+@property --n{syntax:"<integer>";initial-value:0;inherits:false}
+@media(prefers-reduced-motion:no-preference){
+  .tk{display:inline-block;position:relative;visibility:hidden;counter-reset:n var(--n);animation:count 1.2s cubic-bezier(.2,.7,.2,1) both}
+  .tk:after{content:counter(n) attr(data-s);visibility:visible;position:absolute;left:0;top:0;white-space:nowrap}
+}
+@keyframes count{from{--n:var(--f)}to{--n:var(--t)}}

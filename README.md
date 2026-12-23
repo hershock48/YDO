@@ -15,7 +15,10 @@ Plain HTML and one stylesheet. No framework and no install step. The phone menu 
 closes the open phone menu when Escape is pressed, and it runs the motion: blocks rise in
 as they scroll into view, the figures count up, and the enrollment bars grow. Kevin asked
 for both on 2026-12-23. With JavaScript off, or for a visitor whose device asks for less
-motion, nothing is hidden and every number reads as written.
+motion, nothing is hidden and every number reads as written. While a figure counts, the
+number in the page's text does not change: the stylesheet draws the count over it. An
+earlier version rewrote the text itself, and a slow or background tab could then show a
+wrong figure for a few seconds.
 
 Headlines, numbers and quotations are set in Cormorant Garamond. Everything else is Inter.
 Both are open-license fonts served from `assets/fonts`.

@@ -125,17 +125,18 @@ const reach = () => `<section class="band"><div class="wrap band-in"><div><h2>Wr
 // 1. Escape closes the open phone menu and puts focus back on its button.
 // 2. Motion, for visitors who have not asked for less of it: the blocks named in RV rise
 //    in as they scroll into view, and the figures named in TICK count up to the number
-//    already written in the page. If this script never runs, nothing is hidden and every
-//    number reads as written.
+//    already written in the page. The script never changes that number: it wraps it in a
+//    span, and the stylesheet hides the span's text for a second and draws a counter over
+//    it (.tk in site.css). So a search engine, a screen reader or a saved copy of the page
+//    always reads the true figure. If this script never runs, nothing is hidden.
 const RV = ".head,.tile,.chart,.quote,.mosaic,.needs>li,.post,.give,.pgrid>*,.band4,.timeline li,.on-grid>a,.film,.gallery>.photo,.ways>article,.vision,.reach>article,.feed .entry,.faq,.prog .wrap>*";
 const TICK = ".stats dt,.band4 dt,.bar .num";
 const SCRIPT = `(function(){var d=document;
 d.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var m=d.querySelector(".mnav[open]");if(m){m.open=false;m.querySelector("summary").focus()}});
 if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 var N="${TICK}";
-function tick(el){var t=el.firstChild;if(!t||t.nodeType!==3||el.dataset.t)return;var m=/^(\\d+)(\\D*)$/.exec(t.data);if(!m)return;el.dataset.t=1;var v=+m[1],s=v>1900&&v<2100?v-30:0,t0;
-function f(now){t0=t0||now;var p=Math.min((now-t0)/1200,1);t.data=Math.round(s+(v-s)*(1-Math.pow(1-p,3)))+m[2];if(p<1)requestAnimationFrame(f)}
-t.data=s+m[2];requestAnimationFrame(f);setTimeout(function(){t.data=m[1]+m[2]},3000)}
+function tick(el){var t=el.firstChild;if(!t||t.nodeType!==3||el.dataset.t||!(window.CSS&&CSS.registerProperty))return;var m=/^(\\d+)(\\D*)$/.exec(t.data);if(!m)return;el.dataset.t=1;var v=+m[1],s=d.createElement("span");s.className="tk";s.dataset.s=m[2];s.style.setProperty("--f",v>1900&&v<2100?v-30:0);s.style.setProperty("--t",v);el.insertBefore(s,t);s.appendChild(t);
+function done(){s.className=""}s.addEventListener("animationend",done);setTimeout(done,3000)}
 var io=new IntersectionObserver(function(es){var i=0;es.forEach(function(e){var el=e.target;if(!e.isIntersecting){if(e.boundingClientRect.bottom<0){io.unobserve(el);el.classList.remove("rv")}return}io.unobserve(el);el.style.animationDelay=Math.min(i++,5)*70+"ms";el.classList.add("in");(el.matches(N)?[el]:[].slice.call(el.querySelectorAll(N))).forEach(tick)})},{rootMargin:"0px 0px -6% 0px"});
 [].forEach.call(d.querySelectorAll("${RV}"),function(el){el.classList.add("rv");io.observe(el)});
 [].forEach.call(d.querySelectorAll(".stats"),function(el){io.observe(el)});

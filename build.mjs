@@ -102,6 +102,7 @@ ${body}
   </div>
   <div class="legal"><span>&copy; ${YEAR} ${esc(site.name)}. Registered in Gulu District, ${site.registration.number}.</span><span><a href="https://glazedweb.com" rel="noopener">Double Dipped by Glazed Web</a></span><span><a href="#main">Back to top</a></span></div>
 </div></footer>
+<script>document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var m=document.querySelector(".mnav[open]");if(m){m.open=false;m.querySelector("summary").focus()}})</script>
 </body></html>`;
 }
 

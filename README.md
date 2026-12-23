@@ -10,8 +10,10 @@ and leads YDO, has read it and answered the questions on `/before-launch`.
 
 ## What it is
 
-Plain HTML and one stylesheet. No framework, no install step, no JavaScript on any page. The
-phone menu is a native `<details>` element.
+Plain HTML and one stylesheet. No framework and no install step. The phone menu is a native
+`<details>` element. The only JavaScript is one line at the foot of each page that closes
+the open phone menu when Escape is pressed and puts focus back on the Menu button. Kevin
+asked for it on 2026-12-23. Everything else works with JavaScript off.
 
 Headlines, numbers and quotations are set in Cormorant Garamond. Everything else is Inter.
 Both are open-license fonts served from `assets/fonts`.
@@ -260,7 +262,8 @@ From `glaze/launch.md`. Ticked boxes were measured. Unticked boxes are still ope
 
 - [x] Checked at 320, 390, 768 and 1440 wide.
 - [x] Reduced motion produces a complete page. The only motion is hover and press states.
-- [x] With JavaScript off every link works. The site ships no JavaScript.
+- [x] With JavaScript off every link works. The one script on the page only adds the
+      Escape key to the phone menu.
 - [x] A real 404 in the site's own design, with links out.
 - [x] Keyboard: focus visible on every interactive element, skip link first in tab order.
 - [x] LCP under 2.5s, CLS under 0.1, JavaScript under 150KB. (Local. Repeat on the live address.)

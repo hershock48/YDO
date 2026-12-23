@@ -3,4 +3,4 @@ Allow: /
 Disallow: /before-launch
 Disallow: /og-card
 
-Sitemap: https://www.theyouth.world/sitemap.xml
+Sitemap: https://www.ydo-ug.com/sitemap.xml

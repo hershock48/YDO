@@ -6,6 +6,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.theyouth.world" }], "destination": "https://www.ydo-ug.com/:path*", "permanent": true },
     { "source": "/contact-us", "destination": "/contact", "permanent": true },
     { "source": "/impact", "destination": "/hope-bridge", "permanent": true },
     { "source": "/partnership", "destination": "/partner", "permanent": true }

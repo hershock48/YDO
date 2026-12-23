@@ -18,7 +18,7 @@ export const site = {
   short: "YDO Uganda",
   // www is the host attached to this Vercel project. The bare address is a different
   // deployment (see README, "Two sites on one name").
-  home: "https://www.theyouth.world",
+  home: "https://www.ydo-ug.com", // Kevin bought ydo-ug.com on 2026-12-23 and made it the main address. www.theyouth.world forwards here (vercel.json).
   tagline: "Saving children, fostering a mother's independence.", // the line on the logo
   since: 2012,
   registration: { body: "Gulu District Community Development Services", number: "CDR/4980", date: "December 2012" }, // OLD
